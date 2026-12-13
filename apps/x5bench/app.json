@@ -2,7 +2,7 @@
   "id": "x5bench",
   "title": "X5 Contour Lab",
   "description": "Bench simulation only. Nine X5 themes on Bimmer Lab Cluster Themes.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "vendor": "custom",
   "loggingId": "X5BL",
   "autostart": false,

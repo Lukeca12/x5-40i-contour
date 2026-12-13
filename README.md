@@ -1,6 +1,14 @@
-# X5 Contour Lab · 仅供本地模拟
+# X5 Contour Lab 0.2.0 · 仅供本地模拟
 
 本地移植基于 [Bimmer Lab Cluster Themes 0.19.11](https://github.com/bimmer-lab/apps/tree/bfecc14c23053159a461fe39f8977fa9686d66bf/apps/cluster_themes)。来自 X5 Contour 1.2.0 的九套视觉资源已转换成 schemaVersion 2 布局。未包含可用于安装的 SDK、车机包或发布目录。不要将 bench 生成的包部署到车辆。
+
+![Salon 模拟画面](captures/salon.png)
+
+## 九套样式
+
+design/car.svg 是独立绘制的车头插画。design/build.js 绘制表盘和背景，design/generate.js 生成仪表资源与布局。地图进入时，通过上游 mapUp 开关移除中央插画，地图离开后再恢复。切换会触发布局重建，不能据此保证实车无闪烁。未接地图时各主题均为 8 层，模拟最大像素内存占用 14.24 MiB。详见 test-results.txt。
+
+captures/ 包含每款的模拟图。gallery.html 由 design/gallery.js 将全尺寸模拟图打包为单文件，浏览器可离线对比。旧目录 X5-source 和 import-x5.js 仅供历史设计参考，运行旧版导入器会覆盖新版布局。设计字体为 Barlow Semi Condensed，详见 design/OFL.txt。
 
 ## 代码范围
 
@@ -18,8 +26,8 @@
 
 ```sh
 npm ci --prefix X5-source/tools
-node X5-source/tools/themes.js
-node import-x5.js X5-source/apps/x5contour
+node design/generate.js
+node design/gallery.js
 ```
 
 预览文件已随源码提供。运行 node check.js --capture 可重新生成 captures 下的近似预览，确认后将其中的 JSON 复制至 apps/x5bench/hud/previews。

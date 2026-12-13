@@ -1,0 +1,52 @@
+<defs>
+ <linearGradient id="hood" x2="0" y2="1">
+  <stop stop-color="#95abc1"/><stop offset=".05" stop-color="#566c81"/><stop offset=".75" stop-color="#132335"/><stop offset=".96" stop-color="#526479"/><stop offset="1" stop-color="#091623"/>
+ </linearGradient>
+ <linearGradient id="paint" x2=".2" y2="1">
+  <stop stop-color="#96a9bb"/><stop offset=".32" stop-color="#28394e"/><stop offset=".56" stop-color="#0d1827"/><stop offset=".66" stop-color="#34465d"/><stop offset=".96" stop-color="#030811"/>
+ </linearGradient>
+ <linearGradient id="window" x2=".16" y2="1">
+  <stop stop-color="#485c70"/><stop offset=".24" stop-color="#233449"/><stop offset="1" stop-color="#050a12"/>
+ </linearGradient>
+ <linearGradient id="chrome" x2="0" y2="1">
+  <stop stop-color="#f3fbff"/><stop offset=".18" stop-color="#6f869b"/><stop offset=".64" stop-color="#253749"/><stop offset="1" stop-color="#9ab0c3"/>
+ </linearGradient>
+ <linearGradient id="flare"><stop stop-color="ACCENT" stop-opacity="0"/><stop offset=".53" stop-color="white"/><stop offset="1" stop-color="ACCENT" stop-opacity="0"/></linearGradient>
+ <radialGradient id="bloom"><stop stop-color="#c8faff" stop-opacity=".82"/><stop offset=".4" stop-color="ACCENT" stop-opacity=".24"/><stop offset="1" stop-color="ACCENT" stop-opacity="0"/></radialGradient>
+ <clipPath id="mid"><rect x="-270" y="-8" width="270" height="244"/></clipPath>
+ <g clip-path="url(#mid)" id="half" stroke-linejoin="round">
+  <path d="M-161 128L-123 128V220Q-140 225-163 220Z" fill="#02050a" stroke="#203044"/>
+  <path d="M-105 15L-115 9L-107 6L-68 5" fill="#455d72" stroke="#a0b2c4"/>
+  <path d="M-140 81L-149 74L-172 73Q-182 71-180 61Q-178 53-156 56L-152 67L-137 73Z" fill="url(#paint)" stroke="#456077"/>
+  <path d="M-178 62L-158 63" stroke="#d1e7f7" stroke-width="2"/>
+  <path d="M1 3Q-82 2-107 12Q-118 18-142 77L-158 90Q-167 96-167 116L-164 162L-166 191L-156 205L-117 213L1 213" fill="url(#paint)" stroke="#6b8599" stroke-width="1.5"/>
+  <path d="M1 8Q-77 7-106 16Q-119 36-132 73L1 66Z" fill="#05090f"/>
+  <path d="M1 12Q-76 11-103 18L-127 69Q-51 64 1 64" fill="url(#window)"/>
+  <path d="M-122 66L-103 20L-61 15L-96 63Z" fill="#b4cedf" opacity=".06"/>
+  <path d="M-142 78Q-122 25-106 13L-134 75Z" fill="#9aadbd"/>
+  <path d="M1 68Q-132 65-154 89L-155 101L-77 115L1 110" fill="url(#hood)"/>
+  <path d="M-117 74L-68 106L-89 104Z" fill="#040b17" opacity=".74"/>
+  <path d="M-122 73L-69 105M-137 78L-157 95L-137 92" stroke="#b8d0df" opacity=".78" fill="none"/>
+  <path d="M-108 74L-53 102L-43 102Z" fill="#768da3" opacity=".5"/>
+  <path d="M-165 107L-151 95L-83 107L-69 131L-141 128L-161 119Z" fill="#020917" stroke="#778da2"/>
+  <path d="M-151 100L-93 110L-85 114L-143 110Z" fill="#476381"/>
+  <path d="M-155 104L-146 119L-124 121L-118 115M-116 111L-110 122L-90 123L-85 117" fill="none" stroke="ACCENT" stroke-width="7"/>
+  <path d="M-155 104L-146 119L-124 121L-118 115M-116 111L-110 122L-90 123L-85 117" fill="none" stroke="white" stroke-width="3.5"/>
+  <path d="M-3 110Q-6 106-20 106L-71 108Q-83 108-80 121L-72 150Q-70 159-55 160L-13 158Q-2 157-2 147Z" fill="#01060c" stroke="url(#chrome)" stroke-width="5"/>
+  GRILLE
+  <path d="M-163 141L-130 137L-97 144L-78 173L-24 166L1 167V181L-85 184L-115 153Z" fill="#52667b" opacity=".62"/>
+  <path d="M-153 142L-128 152L-112 190L-153 193L-159 177Z" fill="#02070d" stroke="#435365"/>
+  <path d="M-150 148L-139 162L-129 187L-144 185L-150 179Z" fill="#182839"/>
+  <path d="M-150 160L-132 164M-149 166L-130 170M-148 172L-128 176" stroke="#617788"/>
+  <path d="M1 177L-88 177L-106 202L1 201" fill="#02060b" stroke="#35495e"/>
+  <path d="M1 185H-87M1 191H-93M1 197H-96" stroke="#223041" stroke-width="2"/>
+  <path d="M-157 196L-114 203L-97 184L-108 207L-151 201ZM-104 207L0 206V210L-101 210Z" fill="url(#chrome)"/>
+  <path d="M-157 202L-108 211L-5 212" fill="none" stroke="ACCENT" opacity=".6"/>
+  <ellipse cx="-122" cy="118" rx="97" ry="35" fill="url(#bloom)" opacity=".6"/>
+  <rect x="-246" y="117" width="209" height="1" fill="url(#flare)"/>
+ </g>
+</defs>
+<ellipse cx="0" cy="220" rx="190" ry="11" fill="#01040a"/>
+<use xlink:href="#half"/><use xlink:href="#half" transform="scale(-1 1)"/>
+<circle cy="97" r="6" fill="#0d1823" stroke="#bed1df"/>
+<path d="M-4 97A4 4 0 0 1 0 93V101A4 4 0 0 0 4 97Z" fill="#8ebbdc"/>
