@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 2,
+  "name": "Salon",
+  "theme": "minimal",
+  "mapLive": false,
+  "widgets": [
+    {
+      "id": "frame",
+      "type": "fill",
+      "class": "content",
+      "z": 0,
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 646,
+      "color": [
+        8,
+        16,
+        25,
+        255
+      ],
+      "hole": [
+        0,
+        0,
+        1920,
+        646
+      ],
+      "holeWhen": "mapUp",
+      "holeInset": 0,
+      "holeRadius": 0
+    },
+    {
+      "id": "x5_salon_car",
+      "type": "icon",
+      "icon": "x5_salon_car",
+      "x": 500,
+      "y": 98,
+      "w": 920,
+      "h": 440,
+      "z": 1,
+      "class": "content",
+      "own": true,
+      "toggle": "!mapUp"
+    },
+    {
+      "id": "fuel",
+      "type": "text",
+      "text": "{{fuelPct}}%",
+      "font": "b_val",
+      "color": [
+        243,
+        248,
+        255,
+        255
+      ],
+      "x": 179,
+      "y": 569,
+      "w": 182,
+      "h": 45,
+      "z": 4,
+      "align": "center",
+      "class": "content"
+    },
+    {
+      "id": "speedBand",
+      "signal": "speed",
+      "class": "content",
+      "z": 3,
+      "min": 0,
+      "max": 330,
+      "color": [
+        149,
+        222,
+        255,
+        255
+      ],
+      "type": "arc",
+      "start": 225,
+      "sweep": 270,
+      "width": 7,
+      "x": 210,
+      "y": 181,
+      "w": 260,
+      "h": 260
+    },
+    {
+      "id": "speed",
+      "type": "text",
+      "text": "{{speed}}",
+      "font": "big",
+      "color": [
+        243,
+        248,
+        255,
+        255
+      ],
+      "x": 218,
+      "y": 240,
+      "w": 244,
+      "h": 93,
+      "z": 4,
+      "align": "center",
+      "class": "content"
+    },
+    {
+      "id": "unit",
+      "type": "text",
+      "text": "{{u:speed}}",
+      "font": "m_label",
+      "color": [
+        182,
+        204,
+        225,
+        255
+      ],
+      "x": 280,
+      "y": 339,
+      "w": 120,
+      "h": 21,
+      "z": 4,
+      "align": "center",
+      "class": "content"
+    },
+    {
+      "id": "gear",
+      "type": "text",
+      "text": "{{gear}}",
+      "font": "s_label",
+      "color": [
+        149,
+        222,
+        255,
+        255
+      ],
+      "x": 288,
+      "y": 377,
+      "w": 104,
+      "h": 29,
+      "z": 4,
+      "align": "center",
+      "class": "content"
+    },
+    {
+      "id": "x5_salon_west",
+      "type": "icon",
+      "icon": "x5_salon_west",
+      "x": 0,
+      "y": 0,
+      "w": 680,
+      "h": 642,
+      "z": 2,
+      "class": "content",
+      "own": true
+    },
+    {
+      "id": "range",
+      "type": "text",
+      "text": "{{range}}",
+      "font": "b_val",
+      "color": [
+        243,
+        248,
+        255,
+        255
+      ],
+      "x": 1515,
+      "y": 569,
+      "w": 150,
+      "h": 45,
+      "z": 5,
+      "align": "center",
+      "class": "content"
+    },
+    {
+      "id": "rangeUnit",
+      "type": "text",
+      "text": "{{u:dist}}",
+      "font": "r_label",
+      "color": [
+        182,
+        204,
+        225,
+        255
+      ],
+      "x": 1665,
+      "y": 577,
+      "w": 110,
+      "h": 30,
+      "z": 5,
+      "align": "center",
+      "class": "content"
+    },
+    {
+      "id": "clock",
+      "type": "text",
+      "text": "{{time}}",
+      "font": "m_val",
+      "color": [
+        243,
+        248,
+        255,
+        255
+      ],
+      "x": 1345,
+      "y": 50,
+      "w": 194,
+      "h": 42,
+      "z": 5,
+      "align": "center",
+      "class": "content"
+    },
+    {
+      "id": "rpmBand",
+      "signal": "rpm",
+      "class": "content",
+      "z": 3,
+      "min": 0,
+      "max": 8000,
+      "color": [
+        149,
+        222,
+        255,
+        255
+      ],
+      "type": "arc",
+      "start": 225,
+      "sweep": 270,
+      "width": 7,
+      "x": 1450,
+      "y": 181,
+      "w": 260,
+      "h": 260
+    },
+    {
+      "id": "rpm",
+      "type": "text",
+      "text": "{{rpm}}",
+      "font": "value",
+      "color": [
+        243,
+        248,
+        255,
+        255
+      ],
+      "x": 1454,
+      "y": 260,
+      "w": 252,
+      "h": 70,
+      "z": 5,
+      "align": "center",
+      "class": "content"
+    },
+    {
+      "id": "outside",
+      "type": "text",
+      "text": "{{ambientN}}{{u:temp}}",
+      "font": "r_label",
+      "color": [
+        182,
+        204,
+        225,
+        255
+      ],
+      "x": 1497,
+      "y": 371,
+      "w": 166,
+      "h": 30,
+      "z": 5,
+      "align": "center",
+      "class": "content"
+    },
+    {
+      "id": "x5_salon_east",
+      "type": "icon",
+      "icon": "x5_salon_east",
+      "x": 1240,
+      "y": 0,
+      "w": 680,
+      "h": 642,
+      "z": 2,
+      "class": "content",
+      "own": true
+    }
+  ]
+}
