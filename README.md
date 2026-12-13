@@ -1,0 +1,29 @@
+# X5 Contour Lab · 仅供本地模拟
+
+本地移植基于 [Bimmer Lab Cluster Themes 0.19.11](https://github.com/bimmer-lab/apps/tree/bfecc14c23053159a461fe39f8977fa9686d66bf/apps/cluster_themes)。来自 X5 Contour 1.2.0 的九套视觉资源已转换成 schemaVersion 2 布局。未包含可用于安装的 SDK、车机包或发布目录。不要将 bench 生成的包部署到车辆。
+
+## 代码范围
+
+- shared/hud.js、page.js、screen.js、vehicle_state.js、layouts.js、cluster_render_client.js、waze.js 及 kit 沿用上游。shared/icons.js 增加了 X5 静态面板解码。上游原文件对应哈希在 upstream.sha256。
+- apps/x5bench/main.js 只在模拟器 IPC 和 bench 套接字下启动。应用 ID 与已发布产品隔离。默认关闭自动启动、按模式切换和地图，主题默认为 Off。上游不含旧应用的 10 秒试用功能。
+- 车速、挡位、转速、时钟、气温、燃油百分比和续航使用上游格式化与绘制组件。原厂底栏从 y=646 起留空，地图宿主窗口缩为 1920×646。预览图是模拟信号下的图层合成，进度条和圆弧以软件近似。地图视频、实车车速、挡位、警告灯、辅助系统、相机缺口和驾驶位遮挡均未验证。
+- 原版状态保护在从未收到车辆状态时不会阻止绘制。模拟点火测试只覆盖脚本给定的状态序列。上游模拟器没有真实 SOME/IP，TASU 请求会报告模拟器警告，不能据此认定真实数据可用。上缘装饰层的矩形边界存在表罩遮挡提示。
+- 旧版 1.2.0 有仪表黑屏和辅助系统受限的故障报告。没有故障发生时的日志，无法判定原因。模拟器中初次改版出现的图层上限问题无法解释原故障。不要重装旧版复现。
+
+## 复查
+
+用 Python 3.12 和现代 Node 运行模拟器。可通过 BENCH_NODE 指定仅用于受测应用的 Node 8.16.2 路径。第一终端执行 ./simulate.sh，等模拟器启动后在第二终端执行 TEST_MAP=1 node check.js。模拟器仅监听本机 8096 端口。脚本会模拟车况并切换主题，结束时选择 Off。用 Ctrl+C 停止模拟器。
+
+如需重新生成主题素材和布局，请在仓库根目录依次执行以下命令。
+
+```sh
+npm ci --prefix X5-source/tools
+node X5-source/tools/themes.js
+node import-x5.js X5-source/apps/x5contour
+```
+
+预览文件已随源码提供。运行 node check.js --capture 可重新生成 captures 下的近似预览，确认后将其中的 JSON 复制至 apps/x5bench/hud/previews。
+
+## 授权
+
+Bimmer Lab 原代码沿用 MIT，见 LICENSE 和 apps/x5bench/NOTICE。原版 X5 Contour 的主题素材源自 ALMSTRA/idv7lol，保留 GPL-3.0-or-later，见 COPYING 和 X5-NOTICE。组合版本按 GPL-3.0-or-later 提供，上游文件保留各自许可。

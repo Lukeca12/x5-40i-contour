@@ -1,0 +1,11 @@
+contour 7 5431872 shown,shown,shown,shown,shown,shown,shown
+apex 7 5431872 shown,shown,shown,shown,shown,shown,shown
+glacier 7 5431872 shown,shown,shown,shown,shown,shown,shown
+meridian 7 5431872 shown,shown,shown,shown,shown,shown,shown
+salon 8 10199864 shown,shown,shown,shown,shown,shown,shown,shown
+vector 8 10199864 shown,shown,shown,shown,shown,shown,shown,shown
+quartz 8 10199864 shown,shown,shown,shown,shown,shown,shown,shown
+corsa 8 10199864 shown,shown,shown,shown,shown,shown,shown,shown
+summit 8 10147512 shown,shown,shown,shown,shown,shown,shown,shown
+Map host opened and closed
+Passed: ignition hold, drive-ready, shutdown, parked, resume and factory Off
