@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 2,
+  "name": "Atlas",
+  "theme": "minimal",
+  "mapLive": true,
+  "widgets": [
+    {
+      "id": "frame",
+      "type": "boxes",
+      "class": "content",
+      "z": 0,
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 646,
+      "color": [
+        8,
+        16,
+        25,
+        255
+      ],
+      "hole": [
+        0,
+        0,
+        1920,
+        486
+      ],
+      "holeWhen": "mapUp",
+      "holeInset": 0,
+      "holeRadius": 0,
+      "boxes": []
+    },
+    {
+      "id": "x5_atlas_status",
+      "type": "icon",
+      "icon": "x5_atlas_status",
+      "x": 210,
+      "y": 49,
+      "w": 1100,
+      "h": 306,
+      "z": 2,
+      "class": "content",
+      "own": true
+    },
+    {
+      "id": "x5_atlas_base",
+      "type": "icon",
+      "icon": "x5_atlas_base",
+      "x": 0,
+      "y": 444,
+      "w": 1920,
+      "h": 202,
+      "z": 2,
+      "class": "content",
+      "own": true
+    },
+    {
+      "id": "range",
+      "type": "text",
+      "text": "{{range}}",
+      "font": "m_val",
+      "color": [
+        255,
+        250,
+        240,
+        255
+      ],
+      "x": 686,
+      "y": 65,
+      "w": 112,
+      "h": 42,
+      "z": 4,
+      "align": "center",
+      "class": "content"
+    },
+    {
+      "id": "distance",
+      "type": "text",
+      "text": "{{u:distLc}}",
+      "font": "r_label",
+      "color": [
+        255,
+        250,
+        240,
+        255
+      ],
+      "x": 799,
+      "y": 76,
+      "w": 66,
+      "h": 30,
+      "z": 4,
+      "align": "center",
+      "class": "content"
+    },
+    {
+      "id": "media",
+      "type": "text",
+      "text": "{{mediaTitle}}",
+      "font": "v_artist",
+      "color": [
+        255,
+        250,
+        240,
+        255
+      ],
+      "x": 935,
+      "y": 71,
+      "w": 250,
+      "h": 31,
+      "z": 4,
+      "align": "center",
+      "class": "content",
+      "ellipsis": true,
+      "showWhen": "media"
+    },
+    {
+      "id": "fuel",
+      "type": "text",
+      "text": "{{fuelPct}}%",
+      "font": "b_val",
+      "color": [
+        255,
+        250,
+        240,
+        255
+      ],
+      "x": 265,
+      "y": 215,
+      "w": 210,
+      "h": 45,
+      "z": 4,
+      "align": "center",
+      "class": "content"
+    },
+    {
+      "id": "gear",
+      "type": "text",
+      "text": "{{gear}}",
+      "font": "n_gear",
+      "color": [
+        255,
+        250,
+        240,
+        255
+      ],
+      "x": 296,
+      "y": 509,
+      "w": 204,
+      "h": 83,
+      "z": 5,
+      "align": "center",
+      "class": "content"
+    },
+    {
+      "id": "drive",
+      "type": "text",
+      "text": "{{mode}}",
+      "font": "s_label",
+      "color": [
+        255,
+        250,
+        240,
+        255
+      ],
+      "x": 208,
+      "y": 603,
+      "w": 380,
+      "h": 29,
+      "z": 5,
+      "align": "center",
+      "class": "content"
+    },
+    {
+      "id": "speed",
+      "type": "text",
+      "text": "{{speed}}",
+      "font": "big",
+      "color": [
+        255,
+        250,
+        240,
+        255
+      ],
+      "x": 1379,
+      "y": 504,
+      "w": 262,
+      "h": 93,
+      "z": 5,
+      "align": "center",
+      "class": "content"
+    },
+    {
+      "id": "speedUnit",
+      "type": "text",
+      "text": "{{u:speedLc}}",
+      "font": "r_label",
+      "color": [
+        255,
+        250,
+        240,
+        255
+      ],
+      "x": 1441,
+      "y": 603,
+      "w": 138,
+      "h": 30,
+      "z": 5,
+      "align": "center",
+      "class": "content"
+    },
+    {
+      "id": "clock",
+      "type": "text",
+      "text": "{{time}}",
+      "font": "v_artist",
+      "color": [
+        255,
+        250,
+        240,
+        255
+      ],
+      "x": 801,
+      "y": 508,
+      "w": 144,
+      "h": 31,
+      "z": 5,
+      "align": "center",
+      "class": "content"
+    },
+    {
+      "id": "ambient",
+      "type": "text",
+      "text": "{{ambientN}}{{u:temp}}",
+      "font": "r_label",
+      "color": [
+        255,
+        250,
+        240,
+        255
+      ],
+      "x": 1022,
+      "y": 508,
+      "w": 156,
+      "h": 30,
+      "z": 5,
+      "align": "center",
+      "class": "content"
+    },
+    {
+      "id": "fuelBar",
+      "type": "meter",
+      "class": "content",
+      "z": 3,
+      "signal": "fuel",
+      "x": 246,
+      "y": 284,
+      "w": 248,
+      "h": 12,
+      "min": 0,
+      "max": 1,
+      "segments": 20,
+      "gap": 3,
+      "trackColor": [
+        64,
+        74,
+        88,
+        255
+      ],
+      "colors": [
+        [
+          172,
+          237,
+          163,
+          255
+        ],
+        [
+          172,
+          237,
+          163,
+          255
+        ],
+        [
+          172,
+          237,
+          163,
+          255
+        ]
+      ]
+    },
+    {
+      "id": "tach",
+      "type": "meter",
+      "class": "content",
+      "z": 3,
+      "signal": "rpm",
+      "x": 206,
+      "y": 463,
+      "w": 416,
+      "h": 10,
+      "min": 0,
+      "max": 8000,
+      "segments": 8,
+      "gap": 3,
+      "trackColor": [
+        64,
+        74,
+        88,
+        255
+      ],
+      "colors": [
+        [
+          255,
+          250,
+          240,
+          255
+        ],
+        [
+          255,
+          250,
+          240,
+          255
+        ],
+        [
+          255,
+          250,
+          240,
+          255
+        ]
+      ]
+    },
+    {
+      "id": "velocity",
+      "type": "meter",
+      "class": "content",
+      "z": 3,
+      "signal": "speed",
+      "x": 1288,
+      "y": 463,
+      "w": 416,
+      "h": 10,
+      "min": 0,
+      "max": 330,
+      "segments": 8,
+      "gap": 3,
+      "trackColor": [
+        64,
+        74,
+        88,
+        255
+      ],
+      "colors": [
+        [
+          255,
+          250,
+          240,
+          255
+        ],
+        [
+          255,
+          250,
+          240,
+          255
+        ],
+        [
+          255,
+          250,
+          240,
+          255
+        ]
+      ]
+    }
+  ]
+}

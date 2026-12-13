@@ -7,5 +7,6 @@ vector 8 14927856 shown,shown,shown,shown,shown,shown,shown,shown
 quartz 8 14822896 shown,shown,shown,shown,shown,shown,shown,shown
 corsa 8 14927856 shown,shown,shown,shown,shown,shown,shown,shown
 summit 8 14927856 shown,shown,shown,shown,shown,shown,shown,shown
+atlas 8 9901832 shown,shown,shown,shown,shown,shown,shown,shown
 Map host opened and closed
 Passed: ignition hold, drive-ready, shutdown, parked, resume and factory Off

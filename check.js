@@ -36,6 +36,7 @@ async function scene() {
 async function capture(name, layers) {
   const cv = new Canvas(1920, 720);
   cv.fillRect(0, 0, 1920, 720, '#081019');
+  if (name === 'atlas') cv.d.set(require('./design/atlas-preview')());
   for (const l of layers.sort((a, b) => a.z - b.z)) {
     const { x, y, w, h } = l;
     if (l.kind === 'image') {
@@ -107,6 +108,7 @@ async function capture(name, layers) {
 }
 async function test() {
   fs.mkdirSync('captures', { recursive: true });
+  await set('mapInTheme',false);
   await set('nightDim', 'off');
   await set('byMode', false);
   await set('hudLayout', 'off');
@@ -119,17 +121,28 @@ async function test() {
   await condition(10);
   await sleep(700);
   for (const [name] of spec.settings.find((s) => s.key === 'hudLayout').options.slice(1)) {
+    if(name==='atlas'){
+      await send('drive',{value:4});
+      await send('signals',{mode:'manual',values:{condition:10,speed:88,rpm:2450,gear:6,ambient:27,mediaTitle:'Ocean Drive'}});
+      await sleep(1150);
+    }
     await set('hudLayout', name);
     await sleep(680);
     const { layers, pixels } = await scene();
     console.log(name, layers.length, pixels, layers.map((l) => l.state).join(','));
     assert(layers.length > 0 && layers.length <= 8 && pixels < 16 * 1024 * 1024);
     assert(layers.every((l) => l.state === 'shown' && l.y + l.h <= 646 && l.target === 'panel'));
-    if (process.argv.includes('--capture')) await capture(name, layers);
+    if (process.argv.includes('--capture') || (name==='atlas' && process.argv.includes('--atlas'))) await capture(name, layers);
   }
   if (process.env.TEST_MAP) {
     const hole = async () => (await scene()).layers.find((l) => l.z === 0).uniforms.u_hole.v;
     await set('mapInTheme', true);
+    await sleep(3500);
+    assert.deepStrictEqual(await hole(), [0, 0, 1920, 486]);
+    const atlas = (await scene()).layers;
+    assert.equal(atlas.length,8);
+    assert(atlas.every(l=>l.state==='shown'));
+    await set('hudLayout','summit');
     await sleep(3500);
     assert.deepStrictEqual(await hole(), [0, 0, 1920, 646]);
     assert(!(await scene()).layers.some((l) => l.w === 920 && l.h === 440));

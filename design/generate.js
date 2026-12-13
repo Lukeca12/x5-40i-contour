@@ -53,7 +53,7 @@ for (const [key, [a, b, motif]] of Object.entries(styles)) {
       ...extra,
     });
   }
-  art('car', 500, 98, 920, 440, scene(a, b, motif), { toggle: '!mapUp' });
+
   const white = rgb('#f3f8ff'),
     dark = rgb('#181814'),
     pale = rgb('#b6cce1');
@@ -74,6 +74,11 @@ for (const [key, [a, b, motif]] of Object.entries(styles)) {
       class: 'content',
     });
   }
+  if(key==='atlas'){
+    require('./atlas')({widgets,art,txt,save});
+    continue;
+  }
+  art('car', 500, 98, 920, 440, scene(a, b, motif), { toggle: '!mapUp' });
   for (const right of [false, true]) {
     const cx = right ? 1580 : 340,
       cy = 311;

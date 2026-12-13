@@ -1,8 +1,8 @@
 {
   "id": "x5bench",
   "title": "X5 Contour Lab",
-  "description": "Bench simulation only. Nine X5 themes on Bimmer Lab Cluster Themes.",
-  "version": "0.2.0",
+  "description": "Bench simulation only. Ten X5 themes on Bimmer Lab Cluster Themes.",
+  "version": "0.3.0",
   "vendor": "custom",
   "loggingId": "X5BL",
   "autostart": false,
@@ -157,6 +157,10 @@
         [
           "summit",
           "Summit"
+        ],
+        [
+          "atlas",
+          "Atlas"
         ]
       ]
     },
@@ -211,6 +215,10 @@
         [
           "summit",
           "Summit"
+        ],
+        [
+          "atlas",
+          "Atlas"
         ]
       ]
     },
@@ -259,6 +267,10 @@
         [
           "summit",
           "Summit"
+        ],
+        [
+          "atlas",
+          "Atlas"
         ]
       ]
     },
@@ -307,6 +319,10 @@
         [
           "summit",
           "Summit"
+        ],
+        [
+          "atlas",
+          "Atlas"
         ]
       ]
     },
@@ -359,6 +375,10 @@
         [
           "summit",
           "Summit"
+        ],
+        [
+          "atlas",
+          "Atlas"
         ]
       ]
     },
@@ -411,6 +431,10 @@
         [
           "summit",
           "Summit"
+        ],
+        [
+          "atlas",
+          "Atlas"
         ]
       ]
     },

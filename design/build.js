@@ -5,6 +5,7 @@ const car = fs.readFileSync('design/car.svg', 'utf8');
 const repeat = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('');
 const rgb = (c) => [...Buffer.from(c.slice(1), 'hex'), 255];
 const styles = {
+  atlas: ['#95e5ff', '#466da7', 'map'],
   contour: ['#56d9ff', '#2179bd', 'ridge'],
   apex: ['#ff543b', '#d32813', 'race'],
   glacier: ['#60ffdd', '#188990', 'wave'],
