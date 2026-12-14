@@ -51,23 +51,53 @@
     },
     {
       "class": "content",
+      "id": "fuelHeading",
+      "type": "text",
+      "font": "v_label",
+      "text": "{{slotHeadS:1}}",
+      "color": [
+        174,
+        197,
+        220,
+        255
+      ],
+      "x": 68,
+      "y": 454,
+      "w": 260,
+      "h": 24,
+      "z": 4,
+      "align": "center",
+      "conn": 1,
+      "slot": "1",
+      "fit": [
+        "b_label"
+      ]
+    },
+    {
+      "class": "content",
       "id": "fuel",
       "type": "text",
       "font": "b_val",
-      "text": "{{fuelPct}}%",
+      "text": "{{slot:1}} {{slotUnit:1}}",
       "color": [
         247,
         249,
         255,
         255
       ],
-      "x": 100,
+      "x": 68,
       "y": 494,
-      "w": 196,
+      "w": 260,
       "h": 45,
       "z": 4,
       "align": "center",
-      "conn": 1
+      "conn": 1,
+      "slot": "1",
+      "fit": [
+        "r_label",
+        "v_label",
+        "head"
+      ]
     },
     {
       "class": "content",
@@ -110,7 +140,8 @@
       ],
       "vertical": false,
       "z": 3,
-      "conn": 1
+      "conn": 1,
+      "slot": "1"
     },
     {
       "class": "content",
@@ -154,10 +185,34 @@
     },
     {
       "class": "content",
+      "id": "rangeHeading",
+      "type": "text",
+      "font": "v_label",
+      "text": "{{slotHeadS:2}}",
+      "color": [
+        174,
+        197,
+        220,
+        255
+      ],
+      "x": 1589,
+      "y": 454,
+      "w": 266,
+      "h": 24,
+      "z": 4,
+      "align": "center",
+      "conn": 1,
+      "slot": "2",
+      "fit": [
+        "b_label"
+      ]
+    },
+    {
+      "class": "content",
       "id": "range",
       "type": "text",
       "font": "b_val",
-      "text": "{{range}} {{u:distLc}}",
+      "text": "{{slot:2}} {{slotUnit:2}}",
       "color": [
         247,
         249,
@@ -170,7 +225,13 @@
       "h": 45,
       "z": 4,
       "align": "center",
-      "conn": 1
+      "conn": 1,
+      "slot": "2",
+      "fit": [
+        "r_label",
+        "v_label",
+        "head"
+      ]
     },
     {
       "class": "content",
@@ -392,5 +453,17 @@
       "stripRow": "r"
     }
   ],
-  "packWaste": 2.1
+  "packWaste": 2.1,
+  "slots": [
+    {
+      "id": "1",
+      "where": "Lower left",
+      "default": "fuel"
+    },
+    {
+      "id": "2",
+      "where": "Lower right",
+      "default": "range"
+    }
+  ]
 }

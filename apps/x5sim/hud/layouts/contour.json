@@ -147,7 +147,7 @@
       "id": "fuel",
       "type": "text",
       "font": "r_label",
-      "text": "FUEL   {{fuelPct}}%",
+      "text": "{{slotHeadS:1}}  {{slot:1}} {{slotUnit:1}}",
       "color": [
         247,
         249,
@@ -160,14 +160,19 @@
       "h": 30,
       "z": 4,
       "align": "center",
-      "conn": 0
+      "conn": 0,
+      "slot": "1",
+      "fit": [
+        "v_label",
+        "head"
+      ]
     },
     {
       "class": "content",
       "id": "range",
       "type": "text",
       "font": "r_label",
-      "text": "{{range}} {{u:distLc}}",
+      "text": "{{slotHeadS:2}}  {{slot:2}} {{slotUnit:2}}",
       "color": [
         247,
         249,
@@ -180,7 +185,12 @@
       "h": 30,
       "z": 4,
       "align": "center",
-      "conn": 1
+      "conn": 1,
+      "slot": "2",
+      "fit": [
+        "v_label",
+        "head"
+      ]
     },
     {
       "class": "content",
@@ -394,5 +404,17 @@
       "stripRow": "r"
     }
   ],
-  "packWaste": 2.1
+  "packWaste": 2.1,
+  "slots": [
+    {
+      "id": "1",
+      "where": "Lower left",
+      "default": "fuel"
+    },
+    {
+      "id": "2",
+      "where": "Lower right",
+      "default": "range"
+    }
+  ]
 }

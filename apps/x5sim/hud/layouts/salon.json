@@ -43,9 +43,32 @@
       "toggle": "!mapUp"
     },
     {
+      "id": "fuelHeading",
+      "type": "text",
+      "text": "{{slotHeadS:1}}",
+      "font": "v_label",
+      "color": [
+        174,
+        197,
+        220,
+        255
+      ],
+      "x": 174,
+      "y": 566,
+      "w": 127,
+      "h": 24,
+      "z": 4,
+      "align": "center",
+      "class": "content",
+      "slot": "1",
+      "fit": [
+        "b_label"
+      ]
+    },
+    {
       "id": "fuel",
       "type": "text",
-      "text": "{{fuelPct}}%",
+      "text": "{{slot:1}} {{slotUnit:1}}",
       "font": "b_val",
       "color": [
         243,
@@ -53,13 +76,19 @@
         255,
         255
       ],
-      "x": 179,
+      "x": 303,
       "y": 557,
-      "w": 182,
+      "w": 180,
       "h": 45,
       "z": 4,
       "align": "center",
-      "class": "content"
+      "class": "content",
+      "slot": "1",
+      "fit": [
+        "r_label",
+        "v_label",
+        "head"
+      ]
     },
     {
       "id": "speedBand",
@@ -153,9 +182,32 @@
       "own": true
     },
     {
+      "id": "rangeHeading",
+      "type": "text",
+      "text": "{{slotHeadS:2}}",
+      "font": "v_label",
+      "color": [
+        174,
+        197,
+        220,
+        255
+      ],
+      "x": 1438,
+      "y": 566,
+      "w": 127,
+      "h": 24,
+      "z": 5,
+      "align": "center",
+      "class": "content",
+      "slot": "2",
+      "fit": [
+        "b_label"
+      ]
+    },
+    {
       "id": "range",
       "type": "text",
-      "text": "{{range}}",
+      "text": "{{slot:2}} {{slotUnit:2}}",
       "font": "b_val",
       "color": [
         243,
@@ -163,32 +215,19 @@
         255,
         255
       ],
-      "x": 1515,
+      "x": 1567,
       "y": 557,
-      "w": 150,
+      "w": 180,
       "h": 45,
       "z": 5,
       "align": "center",
-      "class": "content"
-    },
-    {
-      "id": "rangeUnit",
-      "type": "text",
-      "text": "{{u:dist}}",
-      "font": "r_label",
-      "color": [
-        182,
-        204,
-        225,
-        255
-      ],
-      "x": 1665,
-      "y": 565,
-      "w": 110,
-      "h": 30,
-      "z": 5,
-      "align": "center",
-      "class": "content"
+      "class": "content",
+      "slot": "2",
+      "fit": [
+        "r_label",
+        "v_label",
+        "head"
+      ]
     },
     {
       "id": "rpmBand",
@@ -341,6 +380,18 @@
       "color": "dim",
       "align": "left",
       "stripRow": "r"
+    }
+  ],
+  "slots": [
+    {
+      "id": "1",
+      "where": "Lower left",
+      "default": "fuel"
+    },
+    {
+      "id": "2",
+      "where": "Lower right",
+      "default": "range"
     }
   ]
 }

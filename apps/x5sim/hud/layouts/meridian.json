@@ -117,10 +117,35 @@
     },
     {
       "class": "content",
+      "id": "rangeHeading",
+      "type": "text",
+      "font": "v_label",
+      "text": "{{slotHeadS:2}}",
+      "color": [
+        174,
+        197,
+        220,
+        255
+      ],
+      "x": 307,
+      "y": 349,
+      "w": 266,
+      "h": 24,
+      "z": 4,
+      "align": "center",
+      "conn": 1,
+      "toggle": "!mapUp",
+      "slot": "2",
+      "fit": [
+        "b_label"
+      ]
+    },
+    {
+      "class": "content",
       "id": "range",
       "type": "text",
       "font": "b_val",
-      "text": "{{range}} {{u:distLc}}",
+      "text": "{{slot:2}} {{slotUnit:2}}",
       "color": [
         247,
         249,
@@ -134,28 +159,65 @@
       "z": 4,
       "align": "center",
       "conn": 1,
-      "toggle": "!mapUp"
+      "toggle": "!mapUp",
+      "slot": "2",
+      "fit": [
+        "r_label",
+        "v_label",
+        "head"
+      ]
+    },
+    {
+      "class": "content",
+      "id": "fuelHeading",
+      "type": "text",
+      "font": "v_label",
+      "text": "{{slotHeadS:1}}",
+      "color": [
+        174,
+        197,
+        220,
+        255
+      ],
+      "x": 1347,
+      "y": 349,
+      "w": 266,
+      "h": 24,
+      "z": 4,
+      "align": "center",
+      "conn": 1,
+      "toggle": "!mapUp",
+      "slot": "1",
+      "fit": [
+        "b_label"
+      ]
     },
     {
       "class": "content",
       "id": "fuel",
       "type": "text",
       "font": "b_val",
-      "text": "{{fuelPct}}%",
+      "text": "{{slot:1}} {{slotUnit:1}}",
       "color": [
         247,
         249,
         255,
         255
       ],
-      "x": 1382,
+      "x": 1347,
       "y": 389,
-      "w": 196,
+      "w": 266,
       "h": 45,
       "z": 4,
       "align": "center",
       "conn": 1,
-      "toggle": "!mapUp"
+      "toggle": "!mapUp",
+      "slot": "1",
+      "fit": [
+        "r_label",
+        "v_label",
+        "head"
+      ]
     },
     {
       "class": "content",
@@ -199,7 +261,8 @@
       "vertical": false,
       "z": 3,
       "conn": 1,
-      "toggle": "!mapUp"
+      "toggle": "!mapUp",
+      "slot": "1"
     },
     {
       "class": "content",
@@ -424,7 +487,7 @@
       "id": "map_navFuel",
       "type": "text",
       "font": "r_label",
-      "text": "FUEL    {{fuelPct}}%",
+      "text": "{{slotHeadS:1}}  {{slot:1}} {{slotUnit:1}}",
       "color": [
         247,
         249,
@@ -438,7 +501,12 @@
       "z": 4,
       "align": "center",
       "conn": 0,
-      "toggle": "mapUp"
+      "toggle": "mapUp",
+      "slot": "1",
+      "fit": [
+        "v_label",
+        "head"
+      ]
     },
     {
       "class": "content",
@@ -524,7 +592,7 @@
       "id": "map_navRange",
       "type": "text",
       "font": "r_label",
-      "text": "{{range}} {{u:distLc}}",
+      "text": "{{slotHeadS:2}}  {{slot:2}} {{slotUnit:2}}",
       "color": [
         247,
         249,
@@ -538,7 +606,12 @@
       "z": 4,
       "align": "center",
       "conn": 1,
-      "toggle": "mapUp"
+      "toggle": "mapUp",
+      "slot": "2",
+      "fit": [
+        "v_label",
+        "head"
+      ]
     },
     {
       "class": "content",
@@ -599,5 +672,17 @@
       "toggle": "mapUp"
     }
   ],
-  "packWaste": 2.1
+  "packWaste": 2.1,
+  "slots": [
+    {
+      "id": "1",
+      "where": "Right dial / left on map",
+      "default": "fuel"
+    },
+    {
+      "id": "2",
+      "where": "Left dial / right on map",
+      "default": "range"
+    }
+  ]
 }

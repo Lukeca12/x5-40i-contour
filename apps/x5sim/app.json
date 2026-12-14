@@ -2,7 +2,7 @@
   "id": "x5sim",
   "title": "X5 Contour Bench",
   "description": "Only for a detached ID7 MGU and cluster bench. 10 themes. Requires cluster-render. May show simulated driving data or obscure alerts. Never use in a vehicle.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "vendor": "custom",
   "loggingId": "X5SM",
   "autostart": false,

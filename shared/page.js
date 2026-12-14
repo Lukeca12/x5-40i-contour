@@ -349,16 +349,21 @@ class Page {
         if (!slots.some((x) => x.id === this.slot)) this.slot = slots[0].id;
         // which layout: chips; Reset on the right
         label(cv, CX, 70, this.layoutName(lay) + ' · readout slots');
-        let cx = CX;
-        this.slotLayouts().forEach((v) => { cx += chip(cv, cx, 82, this.layoutName(v), v === lay, () => { this.slotLayout = v; this.kick(); }, 'slots:' + v) + 8; });
+        // Keep the ten theme choices in the left column, clear of Reset and the sensor list.
+        const layouts = this.slotLayouts(), columns = 5, rows = Math.ceil(layouts.length / columns);
+        layouts.forEach((v, i) => {
+            const x = CX + (i % columns) * 115, y = 82 + Math.floor(i / columns) * 42;
+            chip(cv, x, y, this.layoutName(v), v === lay, () => { this.slotLayout = v; this.kick(); }, 'slots:' + v);
+        });
         const rw = cv.textWidth('Reset slots', 16, { font: 'bold', literal: true }) + 30;
         chip(cv, CX + 700 - rw, 82, 'Reset slots', false, () => { slots.forEach((x) => this.hud.setSlot(lay, x.id, null)); this.kick(); }, 'slots:reset');
         // the slots
         // more than 8 slots (Dyno's 13): two columns of compact rows, the name and value only
         const lw = 700, two = slots.length > 8, per = two ? Math.ceil(slots.length / 2) : slots.length;
-        const sw = two ? (lw - 8) / 2 : lw, rh = Math.min(56, Math.floor((bottom - 132) / per) - 6);
+        const firstY = 88 + rows * 42;
+        const sw = two ? (lw - 8) / 2 : lw, rh = Math.min(56, Math.floor((bottom - firstY - 2) / per) - 6);
         slots.forEach((sl, i) => {
-            const x = CX + (two && i >= per ? sw + 8 : 0), y = 130 + (i % per) * (rh + 6);
+            const x = CX + (two && i >= per ? sw + 8 : 0), y = firstY + (i % per) * (rh + 6);
             const sel = sl.id === this.slot, sn = this.hud.slotSensor(lay, sl.id, slots);
             glass(cv, x, y, sw, rh, sel);
             cv.circle(x + 26, y + rh / 2, 14, sel ? C.blue : A(C.blue, 0.75));
