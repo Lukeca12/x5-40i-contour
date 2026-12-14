@@ -451,6 +451,34 @@
       "color": "dim",
       "align": "left",
       "stripRow": "r"
+    },
+    {
+      "id": "map_trim_top",
+      "type": "icon",
+      "icon": "x5_atlas_trim_top",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 72,
+      "z": 1,
+      "class": "content",
+      "own": true,
+      "conn": 2,
+      "toggle": "mapUp"
+    },
+    {
+      "id": "map_trim_bottom",
+      "type": "icon",
+      "icon": "x5_atlas_trim_bottom",
+      "x": 0,
+      "y": 612,
+      "w": 1920,
+      "h": 48,
+      "z": 1,
+      "class": "content",
+      "own": true,
+      "conn": 2,
+      "toggle": "mapUp"
     }
   ],
   "packWaste": 2.1,
