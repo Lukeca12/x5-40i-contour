@@ -12,7 +12,7 @@
       "x": 0,
       "y": 0,
       "w": 1920,
-      "h": 646,
+      "h": 660,
       "color": [
         8,
         16,
@@ -23,7 +23,7 @@
         0,
         0,
         1920,
-        486
+        500
       ],
       "holeWhen": "mapUp",
       "holeInset": 0,
@@ -46,7 +46,7 @@
       "type": "icon",
       "icon": "x5_atlas_base",
       "x": 0,
-      "y": 444,
+      "y": 458,
       "w": 1920,
       "h": 202,
       "z": 2,
@@ -57,17 +57,17 @@
       "id": "range",
       "type": "text",
       "text": "{{range}}",
-      "font": "m_val",
+      "font": "m_mid",
       "color": [
         255,
         250,
         240,
         255
       ],
-      "x": 686,
-      "y": 65,
+      "x": 702,
+      "y": 72,
       "w": 112,
-      "h": 42,
+      "h": 29,
       "z": 4,
       "align": "center",
       "class": "content"
@@ -83,9 +83,9 @@
         240,
         255
       ],
-      "x": 799,
-      "y": 76,
-      "w": 66,
+      "x": 816,
+      "y": 74,
+      "w": 52,
       "h": 30,
       "z": 4,
       "align": "center",
@@ -143,28 +143,9 @@
         255
       ],
       "x": 296,
-      "y": 509,
+      "y": 523,
       "w": 204,
       "h": 83,
-      "z": 5,
-      "align": "center",
-      "class": "content"
-    },
-    {
-      "id": "drive",
-      "type": "text",
-      "text": "{{mode}}",
-      "font": "s_label",
-      "color": [
-        255,
-        250,
-        240,
-        255
-      ],
-      "x": 208,
-      "y": 603,
-      "w": 380,
-      "h": 29,
       "z": 5,
       "align": "center",
       "class": "content"
@@ -181,7 +162,7 @@
         255
       ],
       "x": 1379,
-      "y": 504,
+      "y": 518,
       "w": 262,
       "h": 93,
       "z": 5,
@@ -200,46 +181,8 @@
         255
       ],
       "x": 1441,
-      "y": 603,
+      "y": 617,
       "w": 138,
-      "h": 30,
-      "z": 5,
-      "align": "center",
-      "class": "content"
-    },
-    {
-      "id": "clock",
-      "type": "text",
-      "text": "{{time}}",
-      "font": "v_artist",
-      "color": [
-        255,
-        250,
-        240,
-        255
-      ],
-      "x": 801,
-      "y": 508,
-      "w": 144,
-      "h": 31,
-      "z": 5,
-      "align": "center",
-      "class": "content"
-    },
-    {
-      "id": "ambient",
-      "type": "text",
-      "text": "{{ambientN}}{{u:temp}}",
-      "font": "r_label",
-      "color": [
-        255,
-        250,
-        240,
-        255
-      ],
-      "x": 1022,
-      "y": 508,
-      "w": 156,
       "h": 30,
       "z": 5,
       "align": "center",
@@ -293,7 +236,7 @@
       "z": 3,
       "signal": "rpm",
       "x": 206,
-      "y": 463,
+      "y": 477,
       "w": 416,
       "h": 10,
       "min": 0,
@@ -325,7 +268,8 @@
           240,
           255
         ]
-      ]
+      ],
+      "conn": 1
     },
     {
       "id": "velocity",
@@ -334,7 +278,7 @@
       "z": 3,
       "signal": "speed",
       "x": 1288,
-      "y": 463,
+      "y": 477,
       "w": 416,
       "h": 10,
       "min": 0,
@@ -366,7 +310,106 @@
           240,
           255
         ]
+      ],
+      "conn": 1
+    },
+    {
+      "id": "drive",
+      "type": "text",
+      "x": 760,
+      "y": 522,
+      "w": 400,
+      "h": 21,
+      "z": 5,
+      "font": "m_label",
+      "text": "{{mode}}",
+      "align": "center",
+      "color": [
+        183,
+        206,
+        226,
+        255
       ]
+    },
+    {
+      "id": "strip_cover_l",
+      "type": "fill",
+      "class": "content",
+      "z": 0,
+      "x": 0,
+      "y": 660,
+      "w": 1380,
+      "h": 60,
+      "color": "bg",
+      "stripRow": "l"
+    },
+    {
+      "id": "strip_cover_r",
+      "type": "fill",
+      "class": "content",
+      "z": 0,
+      "x": 1460,
+      "y": 660,
+      "w": 460,
+      "h": 60,
+      "color": "bg",
+      "stripRow": "r"
+    },
+    {
+      "id": "strip_time",
+      "type": "text",
+      "z": 3,
+      "x": 140,
+      "y": 676,
+      "w": 128,
+      "h": 29,
+      "text": "{{time}}",
+      "font": "m_mid",
+      "color": "fg",
+      "align": "right",
+      "stripRow": "l"
+    },
+    {
+      "id": "strip_ampm",
+      "type": "text",
+      "z": 3,
+      "x": 274,
+      "y": 675,
+      "w": 36,
+      "h": 32,
+      "text": "{{ampmLc}}",
+      "font": "m_tiny",
+      "color": "dim",
+      "align": "left",
+      "stripRow": "l"
+    },
+    {
+      "id": "strip_out",
+      "type": "text",
+      "z": 3,
+      "x": 1678,
+      "y": 676,
+      "w": 78,
+      "h": 29,
+      "text": "{{ambient}}",
+      "font": "m_mid",
+      "color": "fg",
+      "align": "right",
+      "stripRow": "r"
+    },
+    {
+      "id": "strip_out_u",
+      "type": "text",
+      "z": 3,
+      "x": 1762,
+      "y": 675,
+      "w": 29,
+      "h": 32,
+      "text": "{{u:temp}}",
+      "font": "m_tiny",
+      "color": "dim",
+      "align": "left",
+      "stripRow": "r"
     }
   ]
 }
