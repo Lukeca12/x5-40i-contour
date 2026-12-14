@@ -20,217 +20,118 @@
         255
       ],
       "hole": [
-        0,
-        0,
-        1920,
-        646
+        348,
+        72,
+        1224,
+        540
       ],
       "holeWhen": "mapUp",
       "holeInset": 0,
       "holeRadius": 0
     },
     {
-      "id": "x5_vector_car",
-      "type": "icon",
-      "icon": "x5_vector_car",
-      "x": 500,
-      "y": 98,
-      "w": 920,
-      "h": 440,
-      "z": 1,
       "class": "content",
-      "own": true,
+      "id": "speed",
+      "type": "text",
+      "font": "d7_big",
+      "text": "{{speed}}",
+      "color": [
+        86,
+        187,
+        255,
+        255
+      ],
+      "x": 224,
+      "y": 255,
+      "w": 524,
+      "h": 175,
+      "z": 4,
+      "align": "center",
+      "conn": 0,
       "toggle": "!mapUp"
     },
     {
-      "id": "fuel",
-      "type": "text",
-      "text": "{{fuelPct}}%",
-      "font": "b_val",
-      "color": [
-        243,
-        248,
-        255,
-        255
-      ],
-      "x": 179,
-      "y": 557,
-      "w": 182,
-      "h": 45,
-      "z": 4,
-      "align": "center",
-      "class": "content"
-    },
-    {
-      "id": "speedBand",
-      "signal": "speed",
       "class": "content",
-      "z": 3,
-      "min": 0,
-      "max": 330,
+      "id": "unit",
+      "type": "text",
+      "font": "m_label",
+      "text": "{{u:speed}}",
       "color": [
         255,
         83,
         76,
         255
       ],
-      "type": "meter",
-      "vertical": true,
-      "x": 537,
-      "y": 217,
-      "w": 10,
-      "h": 164,
-      "segments": 22,
-      "gap": 2,
-      "colors": [
-        [
-          255,
-          83,
-          76,
-          255
-        ],
-        [
-          255,
-          83,
-          76,
-          255
-        ],
-        [
-          255,
-          83,
-          76,
-          255
-        ]
-      ]
-    },
-    {
-      "id": "speed",
-      "type": "text",
-      "text": "{{speed}}",
-      "font": "big",
-      "color": [
-        243,
-        248,
-        255,
-        255
-      ],
-      "x": 218,
-      "y": 228,
-      "w": 244,
-      "h": 93,
-      "z": 4,
-      "align": "center",
-      "class": "content"
-    },
-    {
-      "id": "unit",
-      "type": "text",
-      "text": "{{u:speed}}",
-      "font": "m_label",
-      "color": [
-        182,
-        204,
-        225,
-        255
-      ],
-      "x": 280,
-      "y": 327,
-      "w": 120,
+      "x": 408,
+      "y": 480,
+      "w": 156,
       "h": 21,
       "z": 4,
       "align": "center",
-      "class": "content"
+      "conn": 0,
+      "toggle": "!mapUp"
     },
     {
+      "class": "content",
       "id": "gear",
       "type": "text",
+      "font": "m_gear",
       "text": "{{gear}}",
-      "font": "s_label",
       "color": [
         255,
         83,
         76,
         255
       ],
-      "x": 288,
-      "y": 365,
-      "w": 104,
-      "h": 29,
+      "x": 844,
+      "y": 300,
+      "w": 196,
+      "h": 101,
       "z": 4,
       "align": "center",
-      "class": "content"
+      "conn": 1,
+      "toggle": "!mapUp"
     },
     {
-      "id": "x5_vector_west",
-      "type": "icon",
-      "icon": "x5_vector_west",
-      "x": 0,
-      "y": 0,
-      "w": 680,
-      "h": 630,
-      "z": 2,
       "class": "content",
-      "own": true
-    },
-    {
-      "id": "range",
+      "id": "rpm",
       "type": "text",
-      "text": "{{range}}",
-      "font": "b_val",
+      "font": "d7_val",
+      "text": "{{rpm}}",
       "color": [
-        243,
-        248,
+        247,
+        249,
         255,
         255
       ],
-      "x": 1515,
-      "y": 557,
-      "w": 150,
-      "h": 45,
-      "z": 5,
+      "x": 1250,
+      "y": 305,
+      "w": 360,
+      "h": 64,
+      "z": 4,
       "align": "center",
-      "class": "content"
+      "conn": 1,
+      "toggle": "!mapUp"
     },
     {
-      "id": "rangeUnit",
-      "type": "text",
-      "text": "{{u:dist}}",
-      "font": "r_label",
-      "color": [
-        182,
-        204,
-        225,
-        255
-      ],
-      "x": 1665,
-      "y": 565,
-      "w": 110,
-      "h": 30,
-      "z": 5,
-      "align": "center",
-      "class": "content"
-    },
-    {
-      "id": "rpmBand",
-      "signal": "rpm",
       "class": "content",
-      "z": 3,
+      "id": "tach",
+      "type": "meter",
+      "signal": "rpm",
       "min": 0,
       "max": 8000,
-      "color": [
-        255,
-        83,
-        76,
+      "x": 1140,
+      "y": 432,
+      "w": 580,
+      "h": 27,
+      "segments": 36,
+      "gap": 2,
+      "trackColor": [
+        50,
+        65,
+        84,
         255
       ],
-      "type": "meter",
-      "vertical": true,
-      "x": 1373,
-      "y": 217,
-      "w": 10,
-      "h": 164,
-      "segments": 22,
-      "gap": 2,
       "colors": [
         [
           255,
@@ -250,38 +151,111 @@
           76,
           255
         ]
-      ]
+      ],
+      "vertical": false,
+      "z": 3,
+      "conn": 1,
+      "toggle": "!mapUp"
     },
     {
-      "id": "rpm",
+      "class": "content",
+      "id": "fuel",
       "type": "text",
-      "text": "{{rpm}}",
-      "font": "value",
+      "font": "r_label",
+      "text": "FUEL   {{fuelPct}}%",
       "color": [
-        243,
-        248,
+        86,
+        187,
         255,
         255
       ],
-      "x": 1454,
-      "y": 258,
-      "w": 252,
-      "h": 70,
-      "z": 5,
+      "x": 231,
+      "y": 591,
+      "w": 318,
+      "h": 30,
+      "z": 4,
       "align": "center",
-      "class": "content"
+      "conn": 1,
+      "toggle": "!mapUp"
     },
     {
-      "id": "x5_vector_east",
-      "type": "icon",
-      "icon": "x5_vector_east",
-      "x": 1240,
-      "y": 0,
-      "w": 680,
-      "h": 630,
-      "z": 2,
       "class": "content",
-      "own": true
+      "id": "range",
+      "type": "text",
+      "font": "r_label",
+      "text": "{{range}} {{u:distLc}}",
+      "color": [
+        247,
+        249,
+        255,
+        255
+      ],
+      "x": 1335,
+      "y": 591,
+      "w": 350,
+      "h": 30,
+      "z": 4,
+      "align": "center",
+      "conn": 1,
+      "toggle": "!mapUp"
+    },
+    {
+      "class": "content",
+      "id": "fuelBar",
+      "type": "meter",
+      "signal": "fuel",
+      "min": 0,
+      "max": 1,
+      "x": 558,
+      "y": 601,
+      "w": 190,
+      "h": 9,
+      "segments": 16,
+      "gap": 2,
+      "trackColor": [
+        50,
+        65,
+        84,
+        255
+      ],
+      "colors": [
+        [
+          86,
+          187,
+          255,
+          255
+        ],
+        [
+          86,
+          187,
+          255,
+          255
+        ],
+        [
+          86,
+          187,
+          255,
+          255
+        ]
+      ],
+      "vertical": false,
+      "z": 3,
+      "conn": 1,
+      "toggle": "!mapUp"
+    },
+    {
+      "class": "content",
+      "id": "x5_vector_deck",
+      "type": "icon",
+      "icon": "x5_vector_deck",
+      "x": 80,
+      "y": 126,
+      "w": 1760,
+      "h": 450,
+      "z": 2,
+      "own": true,
+      "conn": 0,
+      "toggle": "!mapUp"
     },
     {
       "id": "drive",
@@ -381,6 +355,249 @@
       "color": "dim",
       "align": "left",
       "stripRow": "r"
+    },
+    {
+      "class": "content",
+      "id": "map_navKph",
+      "type": "text",
+      "font": "d7_val",
+      "text": "{{speed}}",
+      "color": [
+        247,
+        249,
+        255,
+        255
+      ],
+      "x": 123,
+      "y": 281,
+      "w": 294,
+      "h": 64,
+      "z": 4,
+      "align": "center",
+      "conn": 0,
+      "toggle": "mapUp"
+    },
+    {
+      "class": "content",
+      "id": "map_navUnit",
+      "type": "text",
+      "font": "m_label",
+      "text": "{{u:speed}}",
+      "color": [
+        255,
+        83,
+        76,
+        255
+      ],
+      "x": 199,
+      "y": 384,
+      "w": 142,
+      "h": 21,
+      "z": 4,
+      "align": "center",
+      "conn": 0,
+      "toggle": "mapUp"
+    },
+    {
+      "class": "content",
+      "id": "map_navGear",
+      "type": "text",
+      "font": "s_label",
+      "text": "{{gear}}",
+      "color": [
+        255,
+        83,
+        76,
+        255
+      ],
+      "x": 181,
+      "y": 102,
+      "w": 178,
+      "h": 29,
+      "z": 4,
+      "align": "center",
+      "conn": 0,
+      "toggle": "mapUp"
+    },
+    {
+      "class": "content",
+      "id": "map_navFuel",
+      "type": "text",
+      "font": "r_label",
+      "text": "FUEL    {{fuelPct}}%",
+      "color": [
+        247,
+        249,
+        255,
+        255
+      ],
+      "x": 131,
+      "y": 574,
+      "w": 278,
+      "h": 30,
+      "z": 4,
+      "align": "center",
+      "conn": 0,
+      "toggle": "mapUp"
+    },
+    {
+      "class": "content",
+      "id": "map_velocity",
+      "type": "meter",
+      "signal": "speed",
+      "min": 0,
+      "max": 330,
+      "x": 142,
+      "y": 500,
+      "w": 256,
+      "h": 8,
+      "segments": 32,
+      "gap": 2,
+      "trackColor": [
+        50,
+        65,
+        84,
+        255
+      ],
+      "colors": [
+        [
+          255,
+          83,
+          76,
+          255
+        ],
+        [
+          255,
+          83,
+          76,
+          255
+        ],
+        [
+          255,
+          83,
+          76,
+          255
+        ]
+      ],
+      "vertical": false,
+      "z": 3,
+      "conn": 1,
+      "toggle": "mapUp"
+    },
+    {
+      "class": "content",
+      "id": "map_x5_vector_navleft",
+      "type": "icon",
+      "icon": "x5_vector_navleft",
+      "x": 45,
+      "y": 108,
+      "w": 450,
+      "h": 456,
+      "z": 2,
+      "own": true,
+      "conn": 0,
+      "toggle": "mapUp"
+    },
+    {
+      "class": "content",
+      "id": "map_navRpm",
+      "type": "text",
+      "font": "d7_val",
+      "text": "{{rpm}}",
+      "color": [
+        247,
+        249,
+        255,
+        255
+      ],
+      "x": 1508,
+      "y": 286,
+      "w": 284,
+      "h": 64,
+      "z": 4,
+      "align": "center",
+      "conn": 1,
+      "toggle": "mapUp"
+    },
+    {
+      "class": "content",
+      "id": "map_navRange",
+      "type": "text",
+      "font": "r_label",
+      "text": "{{range}} {{u:distLc}}",
+      "color": [
+        247,
+        249,
+        255,
+        255
+      ],
+      "x": 1511,
+      "y": 574,
+      "w": 278,
+      "h": 30,
+      "z": 4,
+      "align": "center",
+      "conn": 1,
+      "toggle": "mapUp"
+    },
+    {
+      "class": "content",
+      "id": "map_tach",
+      "type": "meter",
+      "signal": "rpm",
+      "min": 0,
+      "max": 8000,
+      "x": 1522,
+      "y": 500,
+      "w": 256,
+      "h": 8,
+      "segments": 32,
+      "gap": 2,
+      "trackColor": [
+        50,
+        65,
+        84,
+        255
+      ],
+      "colors": [
+        [
+          255,
+          83,
+          76,
+          255
+        ],
+        [
+          255,
+          83,
+          76,
+          255
+        ],
+        [
+          255,
+          83,
+          76,
+          255
+        ]
+      ],
+      "vertical": false,
+      "z": 3,
+      "conn": 1,
+      "toggle": "mapUp"
+    },
+    {
+      "class": "content",
+      "id": "map_x5_vector_navright",
+      "type": "icon",
+      "icon": "x5_vector_navright",
+      "x": 1425,
+      "y": 108,
+      "w": 450,
+      "h": 456,
+      "z": 2,
+      "own": true,
+      "conn": 1,
+      "toggle": "mapUp"
     }
-  ]
+  ],
+  "packWaste": 2.1
 }

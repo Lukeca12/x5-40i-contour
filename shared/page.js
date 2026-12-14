@@ -222,7 +222,7 @@ class Page {
             const p = this.hud.placeInfo();
             return (p.x || p.y ? 'moved' : 'centred') + ' · ' + Math.round(p.scale * 100) + ' %';
         }
-        if (id === 'map') return this.get('mapInTheme') ? 'Waze map · on' : 'Waze map · off';
+        if (id === 'map') return this.get('mapInTheme') ? 'Phone map · on' : 'Phone map · off';
         if (id === 'badge') return badges.text(this.get('badge'), this.get('badgeBMW') === true) || 'none';
         if (id === 'alerts') { const n = WARN_KEYS.filter((k) => this.get(k) > 0).length; return n ? n + ' warning' + (n > 1 ? 's' : '') + ' on' : 'warnings off'; }
         if (id === 'gmeter') return this.optLabel('gRange', this.get('gRange')) + ' · trail ' + this.optLabel('gTrail', this.get('gTrail')).toLowerCase();
@@ -436,21 +436,21 @@ class Page {
         label(cv, CX, 70, 'Navigation map on the cluster');
         let y = 84;
         const w = CW * 0.6;
-        y = this.toggleRow(cv, CX, y, w, 'Show Waze map inside the theme', 'mapInTheme');
+        y = this.toggleRow(cv, CX, y, w, 'Show phone map in all themes', 'mapInTheme');
         // live state from waze.js: the map showing, waiting, the Waze app busy, Waze on Cluster missing
         const info = this.hud.waze ? this.hud.waze.info() : { text: 'Not available in this app', up: false, ok: false };
         let text = info.text;
-        if (this.get('mapInTheme') && !this.hud.mapLayout && this.hud.activeName !== 'off') text = 'This theme has no map version (GT3, Sport, M, M view and Vector do)';
+        if (this.get('mapInTheme') && !this.hud.mapLayout && this.hud.activeName !== 'off') text = 'This layout has no map window';
         glass(cv, CX, y, w, 46, false);
         cv.circle(CX + 26, y + 23, 7, info.up ? C.live : info.ok ? C.dim : '#e0a340');
         cv.text(text, CX + 46, y + 30, 18, info.up ? C.live : C.text, { literal: true });
         y += 54;
         note(cv, CX, y + 26, [
-            'On: GT3, Sport, M, M view and Vector open a window in the middle and Waze\'s map shows in it,',
-            'above BMW\'s own map view, so nothing shows twice. When the map goes away the theme fills back in.',
-            'Needs robertnisipeanu\'s Maps on cluster (its waze-on-cluster part 0.14.5 or newer)',
-            'with cluster-render 0.8.2 or newer.',
-            'Turning this off gives Waze its usual place back.',
+            'All ten themes can show the phone map. Start navigation on the connected phone.',
+            'Supported CarPlay apps include Apple Maps, Google Maps and Waze.',
+            'Requires Maps on cluster (waze-on-cluster 0.14.5+) and cluster-render 0.8.2+.',
+            'Check CarPlay status in Maps on cluster if no map appears.',
+            'Turn this off to return the map to its usual place.',
         ]);
     }
 

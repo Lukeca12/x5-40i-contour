@@ -8,6 +8,14 @@
 
 首次启动默认 Off，关闭自动启动、模式联动和节日装饰。保留原版手动选择、驾驶模式分配、渲染和信号处理。开启模式联动后 Off 可能仅针对当前模式。不要同时运行其他全屏仪表应用。
 
+## 0.1.2 导航与仪表
+
+十套主题共用 1224 × 540 的地图窗口，按原始宽高比取完整 1088 × 480 画面。导航开启时，Apex、Meridian、Vector、Quartz 将中央读数移到两边。Atlas 保留中央下方的车标空间，Corsa 仅调整取景。侧表可能覆盖地图边缘，手机端的地图缩放不变。实时车标由导航源绘制。
+
+台架上需要 [Maps on cluster](https://github.com/robertnisipeanu/idrive-apps/tree/main/apps/robertn_waze_cluster) 的 waze-on-cluster 0.14.5 或更新版本、cluster-render 0.8.2 或更新版本，以及兼容的 CarPlay 地图流。在 Map 页开启 **Show phone map in all themes**。开关默认关闭，沿用已有的 mapInTheme 设置。若地图未显示，请先确认 Maps on cluster 收到了手机导航画面。旧服务的固定位置模式无法保证同样的取景。
+
+模拟器可按 bench/README.md 启用 fake-waze 和 BENCH_HOST_LAYERS=1。用 TEST_MAP=1 BENCH_PORT=8078 node smoke.js 检查十套布局、地图窗口、车标区域和退出。模拟导航使用合成街道，未连接真实 iPhone。
+
 ## 0.1.1 全屏布局
 
 仪表端去掉主题铭牌，选单仍显示名称。时钟和外温移到底栏。十套主题使用上游 1920 × 720 布局，背景延伸至 y=660，底栏覆盖最后 60 像素，保留 x=1380 至 1459 的原厂挡位窗口。原版设置 “Leave BMW's bottom strip clear” 开启时仍显示 BMW 自己的底栏，默认关闭。
@@ -18,4 +26,4 @@
 
 使用 Bimmer Lab 电脑模拟器、Node 8.16.2 以及模拟输入测试了十套布局和退出。未在实体 MGU 上验证安装、原厂告警显示、导航、断线及故障恢复。模拟器显示成功不能证明实体仪表工作正常。
 
-上游 kit 未改动。shared 仅 icons.js 增加静态图形解码，main.js 仅更新主题标签。应用清单包含独立身份、主题选项和默认设置。上游许可见 LICENSE、kit/LICENSE 和 apps/x5sim/NOTICE。X5 素材说明见 X5-NOTICE，组合按 GPL-3.0-or-later 提供，见 COPYING。
+上游 kit 未改动。shared 的 icons.js 增加静态图形解码，page.js 更新手机地图开关文案，main.js 仅更新主题标签。应用清单包含独立身份、主题选项和默认设置。上游许可见 LICENSE、kit/LICENSE 和 apps/x5sim/NOTICE。X5 素材说明见 X5-NOTICE，组合按 GPL-3.0-or-later 提供，见 COPYING。

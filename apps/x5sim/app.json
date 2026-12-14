@@ -2,7 +2,7 @@
   "id": "x5sim",
   "title": "X5 Contour Bench",
   "description": "Only for a detached ID7 MGU and cluster bench. 10 themes. Requires cluster-render. May show simulated driving data or obscure alerts. Never use in a vehicle.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "vendor": "custom",
   "loggingId": "X5SM",
   "autostart": false,
@@ -452,7 +452,7 @@
     },
     {
       "key": "mapInTheme",
-      "label": "Show Waze map inside the theme",
+      "label": "Show phone map in all themes",
       "type": "bool",
       "default": false
     },
@@ -1291,7 +1291,7 @@
     "socketPath": "/dev/shm/cluster-render/render.sock",
     "utcOffsetMinutes": null,
     "waze": {
-      "comment": "Show Waze map inside the theme (shared/waze.js): waze-on-cluster's status file (read every second) and its control socket (one short 'start' command, then closed). Paths from waze-on-cluster 0.9.3.",
+      "comment": "Show phone map in all themes (shared/waze.js): waze-on-cluster's status file (read every second) and its control socket (one short 'start' command, then closed). Paths from waze-on-cluster 0.9.3.",
       "status": "/run/waze-on-cluster/status.json",
       "control": "/dev/shm/waze-on-cluster/ctl.sock"
     },

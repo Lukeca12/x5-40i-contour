@@ -20,16 +20,17 @@
         255
       ],
       "hole": [
-        0,
-        0,
-        1920,
-        646
+        348,
+        72,
+        1224,
+        540
       ],
       "holeWhen": "mapUp",
       "holeInset": 0,
       "holeRadius": 0
     },
     {
+      "class": "content",
       "id": "x5_contour_car",
       "type": "icon",
       "icon": "x5_contour_car",
@@ -38,199 +39,168 @@
       "w": 920,
       "h": 440,
       "z": 1,
-      "class": "content",
       "own": true,
       "toggle": "!mapUp"
     },
     {
-      "id": "fuel",
+      "class": "content",
+      "id": "speed",
       "type": "text",
-      "text": "{{fuelPct}}%",
-      "font": "b_val",
+      "font": "c_speed",
+      "text": "{{speed}}",
       "color": [
-        243,
-        248,
+        247,
+        249,
         255,
         255
       ],
-      "x": 179,
-      "y": 557,
-      "w": 182,
-      "h": 45,
+      "x": 135,
+      "y": 254,
+      "w": 304,
+      "h": 112,
       "z": 4,
       "align": "center",
-      "class": "content"
+      "conn": 0
     },
     {
-      "id": "speedBand",
-      "signal": "speed",
       "class": "content",
-      "z": 3,
-      "min": 0,
-      "max": 330,
+      "id": "unit",
+      "type": "text",
+      "font": "m_label",
+      "text": "{{u:speed}}",
       "color": [
         86,
         217,
         255,
         255
       ],
-      "type": "meter",
-      "vertical": false,
-      "x": 157,
-      "y": 200,
-      "w": 366,
-      "h": 8,
-      "segments": 46,
-      "gap": 2,
-      "colors": [
-        [
-          86,
-          217,
-          255,
-          255
-        ],
-        [
-          86,
-          217,
-          255,
-          255
-        ],
-        [
-          86,
-          217,
-          255,
-          255
-        ]
-      ]
-    },
-    {
-      "id": "speed",
-      "type": "text",
-      "text": "{{speed}}",
-      "font": "big",
-      "color": [
-        243,
-        248,
-        255,
-        255
-      ],
-      "x": 218,
-      "y": 228,
-      "w": 244,
-      "h": 93,
-      "z": 4,
-      "align": "center",
-      "class": "content"
-    },
-    {
-      "id": "unit",
-      "type": "text",
-      "text": "{{u:speed}}",
-      "font": "m_label",
-      "color": [
-        182,
-        204,
-        225,
-        255
-      ],
-      "x": 280,
-      "y": 327,
-      "w": 120,
+      "x": 209,
+      "y": 394,
+      "w": 156,
       "h": 21,
       "z": 4,
       "align": "center",
-      "class": "content"
+      "conn": 0
     },
     {
-      "id": "gear",
+      "class": "content",
+      "id": "rpm",
       "type": "text",
-      "text": "{{gear}}",
-      "font": "s_label",
+      "font": "value",
+      "text": "{{rpm}}",
       "color": [
-        86,
-        217,
+        247,
+        249,
         255,
         255
       ],
-      "x": 288,
-      "y": 365,
-      "w": 104,
-      "h": 29,
+      "x": 1503,
+      "y": 266,
+      "w": 260,
+      "h": 70,
       "z": 4,
       "align": "center",
-      "class": "content"
+      "conn": 1
     },
     {
-      "id": "x5_contour_west",
-      "type": "icon",
-      "icon": "x5_contour_west",
-      "x": 0,
-      "y": 0,
-      "w": 680,
-      "h": 630,
-      "z": 2,
       "class": "content",
-      "own": true
-    },
-    {
-      "id": "range",
+      "id": "rpmLabel",
       "type": "text",
-      "text": "{{range}}",
-      "font": "b_val",
-      "color": [
-        243,
-        248,
-        255,
-        255
-      ],
-      "x": 1515,
-      "y": 557,
-      "w": 150,
-      "h": 45,
-      "z": 5,
-      "align": "center",
-      "class": "content"
-    },
-    {
-      "id": "rangeUnit",
-      "type": "text",
-      "text": "{{u:dist}}",
-      "font": "r_label",
-      "color": [
-        182,
-        204,
-        225,
-        255
-      ],
-      "x": 1665,
-      "y": 565,
-      "w": 110,
-      "h": 30,
-      "z": 5,
-      "align": "center",
-      "class": "content"
-    },
-    {
-      "id": "rpmBand",
-      "signal": "rpm",
-      "class": "content",
-      "z": 3,
-      "min": 0,
-      "max": 8000,
+      "font": "m_label",
+      "text": "RPM",
       "color": [
         86,
         217,
         255,
         255
       ],
+      "x": 1557,
+      "y": 380,
+      "w": 152,
+      "h": 21,
+      "z": 4,
+      "align": "center",
+      "conn": 1
+    },
+    {
+      "class": "content",
+      "id": "gear",
+      "type": "text",
+      "font": "b_gear",
+      "text": "{{gear}}",
+      "color": [
+        86,
+        217,
+        255,
+        255
+      ],
+      "x": 189,
+      "y": 182,
+      "w": 196,
+      "h": 27,
+      "z": 4,
+      "align": "center",
+      "conn": 1
+    },
+    {
+      "class": "content",
+      "id": "fuel",
+      "type": "text",
+      "font": "r_label",
+      "text": "FUEL   {{fuelPct}}%",
+      "color": [
+        247,
+        249,
+        255,
+        255
+      ],
+      "x": 130,
+      "y": 494,
+      "w": 260,
+      "h": 30,
+      "z": 4,
+      "align": "center",
+      "conn": 0
+    },
+    {
+      "class": "content",
+      "id": "range",
+      "type": "text",
+      "font": "r_label",
+      "text": "{{range}} {{u:distLc}}",
+      "color": [
+        247,
+        249,
+        255,
+        255
+      ],
+      "x": 1517,
+      "y": 494,
+      "w": 286,
+      "h": 30,
+      "z": 4,
+      "align": "center",
+      "conn": 1
+    },
+    {
+      "class": "content",
+      "id": "velocity",
       "type": "meter",
-      "vertical": false,
-      "x": 1397,
-      "y": 200,
-      "w": 366,
-      "h": 8,
-      "segments": 46,
+      "signal": "speed",
+      "min": 0,
+      "max": 330,
+      "x": 136,
+      "y": 444,
+      "w": 302,
+      "h": 9,
+      "segments": 38,
       "gap": 2,
+      "trackColor": [
+        50,
+        65,
+        84,
+        255
+      ],
       "colors": [
         [
           86,
@@ -250,38 +220,79 @@
           255,
           255
         ]
-      ]
+      ],
+      "vertical": false,
+      "z": 3,
+      "conn": 1
     },
     {
-      "id": "rpm",
-      "type": "text",
-      "text": "{{rpm}}",
-      "font": "value",
-      "color": [
-        243,
-        248,
-        255,
+      "class": "content",
+      "id": "tach",
+      "type": "meter",
+      "signal": "rpm",
+      "min": 0,
+      "max": 8000,
+      "x": 1482,
+      "y": 444,
+      "w": 302,
+      "h": 9,
+      "segments": 38,
+      "gap": 2,
+      "trackColor": [
+        50,
+        65,
+        84,
         255
       ],
-      "x": 1454,
-      "y": 258,
-      "w": 252,
-      "h": 70,
-      "z": 5,
-      "align": "center",
-      "class": "content"
+      "colors": [
+        [
+          86,
+          217,
+          255,
+          255
+        ],
+        [
+          86,
+          217,
+          255,
+          255
+        ],
+        [
+          86,
+          217,
+          255,
+          255
+        ]
+      ],
+      "vertical": false,
+      "z": 3,
+      "conn": 1
     },
     {
+      "class": "content",
+      "id": "x5_contour_west",
+      "type": "icon",
+      "icon": "x5_contour_west",
+      "x": 48,
+      "y": 98,
+      "w": 582,
+      "h": 520,
+      "z": 2,
+      "own": true,
+      "conn": 0
+    },
+    {
+      "class": "content",
       "id": "x5_contour_east",
       "type": "icon",
       "icon": "x5_contour_east",
-      "x": 1240,
-      "y": 0,
-      "w": 680,
-      "h": 630,
+      "x": 1290,
+      "y": 98,
+      "w": 582,
+      "h": 520,
       "z": 2,
-      "class": "content",
-      "own": true
+      "own": true,
+      "conn": 1
     },
     {
       "id": "drive",
@@ -382,5 +393,6 @@
       "align": "left",
       "stripRow": "r"
     }
-  ]
+  ],
+  "packWaste": 2.1
 }

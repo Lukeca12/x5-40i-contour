@@ -53,13 +53,22 @@ async function scene() {
  }
  if(process.env.TEST_MAP){
   await set('mapInTheme', true);
-  for (const [name,h] of [['atlas',500],['summit',646]]) {
+  for (const [name] of spec.settings[0].options.slice(1)) {
    await set('hudLayout',name);
-   await sleep(3500);
+   await sleep(2200);
    const {layers}=await scene();
-   assert.deepStrictEqual(layers.find(l=>l.w===1920 && l.y===0).uniforms.u_hole.v,[0,0,1920,h]);
+   assert.deepStrictEqual(layers.find(l=>l.w===1920 && l.y===0 && l.uniforms && l.uniforms.u_hole).uniforms.u_hole.v,[348,72,1224,540]);
    assert(layers.every(l=>l.state==='shown'));
    assert(layers.some(l=>l.y===660 && l.w===1380));
+   // No theme should paint over the navigation marker at the bottom centre.
+   for(const l of layers.filter(l=>l.kind==='image' && l.x<1050 && l.x+l.w>870 && l.y<612 && l.y+l.h>480)){
+    const x=Math.max(870-l.x,0), y=Math.max(480-l.y,0);
+    const w=Math.min(l.w-x,1050-l.x-x), h=Math.min(l.h-y,612-l.y-y);
+    const r=await fetch(base+'/px?'+new URLSearchParams({key:l.key,x,y,w,h}));
+    const buf=Buffer.from(await r.arrayBuffer());
+    assert.equal(buf.length,w*h*4);
+    for(let i=3;i<buf.length;i+=4) assert(buf[i]<16,name+' obstructs marker');
+   }
    console.log(name,'map OK');
   }
   await set('mapInTheme',false);

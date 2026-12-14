@@ -38,7 +38,7 @@ mgu.run({
         if (!hud) return;
         new Page(ctx, hud, {
             title: ctx.spec.title, what: 'cluster',
-            look: { name: 'Themes', style: 'hero', tags: { contour: 'ice blue', apex: 'red edge', glacier: 'floating', meridian: 'amber', salon: 'twin dials', vector: 'blade', quartz: 'compact', corsa: 'yellow tach', summit: 'bar graph', atlas: 'panoramic map' } },
+            look: { name: 'Themes', style: 'hero', tags: { contour: 'ice blue', apex: 'race strip', glacier: 'range dial', meridian: 'grand tour', salon: 'twin dials', vector: 'retro LED', quartz: 'triple dials', corsa: 'yellow tach', summit: 'bar graph', atlas: 'panoramic map' } },
             tabs: ['look', 'readouts', 'badge', 'map', 'alerts', 'gmeter', 'settings'],
             settings: ['units', 'tempUnits', 'pressureUnits', 'powerUnits', 'clock', 'timeZone', 'tankLitres', 'redline', 'shiftBefore', 'coldGuard', 'showBoost', 'nightDim', 'cameraNotch', 'keepStrip', 'autoStart', 'holiday', 'demo'],
             // the drive mode check's candidates this app's app.json listens to (issue #8; shared/hud.js modeDiagLines)
