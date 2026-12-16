@@ -36,7 +36,7 @@ async function scene() {
 function checkTrim(name, layers, enabled) {
  const layout = require('./apps/x5sim/hud/layouts/'+name+'.json');
  const parts = layout.widgets.filter(w=>w.id.startsWith('map_trim_'));
- assert.equal(parts.length, name==='atlas'?2:4);
+ assert.equal(parts.length, name==='virtual'?0:name==='atlas'?2:4);
  for (const w of parts) {
   assert(w.x+w.w<=348 || w.x>=1572 || w.y+w.h<=72 || w.y>=612, name+' trim covers map');
   assert(w.y+w.h<=660 && w.toggle==='mapUp');
@@ -71,7 +71,7 @@ function checkTrim(name, layers, enabled) {
    const {layers,pixels}=await scene();
    checkTrim(name,layers,true);
    assert(pixels<16777216,name+' exceeds image budget');
-   assert.deepStrictEqual(layers.find(l=>l.w===1920 && l.y===0 && l.uniforms && l.uniforms.u_hole).uniforms.u_hole.v,[348,72,1224,540]);
+   assert.deepStrictEqual(layers.find(l=>l.w===1920 && l.y===0 && l.uniforms && l.uniforms.u_hole).uniforms.u_hole.v,name==="virtual"?[510,105,900,510]:[348,72,1224,540]);
    assert(layers.every(l=>l.state==='shown'));
    assert(layers.some(l=>l.y===660 && l.w===1380));
    // No theme should paint over the navigation marker at the bottom centre.

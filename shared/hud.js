@@ -2195,7 +2195,7 @@ class HudApp {
             c = this._clientAt(this._connOf(w));
             const base = { target: this.target, klass: w.class || 'content', z: w.z || 0, x: w.x, y: w.y, w: w.w, h: w.h };
             if (IMAGE_TYPES[w.type]) ref = c.image(Object.assign({ iw: w.w, ih: w.h }, w.type === 'nav' ? this._navImage(w) : null, base));
-            else ref = c.effect(Object.assign({ fs: w.type === 'swatch' ? calibration.SWATCH : shaders[w.type] }, base));
+            else ref = c.effect(Object.assign({ fs: w.type === 'swatch' ? calibration.SWATCH : w.type === 'arc' && w.needle ? shaders.needle : shaders[w.type] }, base));
             if (!ref) { this.log.warn('widget "' + w.id + '": layer refused'); return; }
             this.placed.push({ c, ref, x: w.x, y: w.y, w: w.w, h: w.h });
         }
@@ -2824,7 +2824,12 @@ class HudApp {
             let raw = sig ? this._raw(sig) : null;
             if (ab && isNum(raw)) raw = Math.abs(raw);
             const v = isNum(raw) && mx !== mn ? Math.min(1, Math.max(0, (raw - mn) / (mx - mn))) : 0;
-            const q = Math.round(v * 200) / 200;
+            let q = Math.round(v * 200) / 200;
+            if (w.needle) {
+                const us = this.setting('units') === 'us';
+                const pos = sig === 'speed' ? scaleFrac(us ? raw * 0.621371 : raw, SPEED_SCALE[us ? 'us' : 'metric']) : v;
+                q = isNum(raw) ? Math.round(pos * 2000) / 2000 : -1;
+            }
             const pk = w.peak ? this._peakHold(x, q, now, w.peak) : -1;
             const key = q + '|' + pk;
             if (!force && key === x.last) return;

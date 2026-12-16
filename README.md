@@ -4,9 +4,15 @@
 
 本分支按 [Bimmer Lab Cluster Themes 0.19.11](https://github.com/bimmer-lab/apps/tree/bfecc14c23053159a461fe39f8977fa9686d66bf/apps/cluster_themes) 的 MGU Store 分支格式组织。应用 ID 为 `x5sim`，使用原版 cluster-render。MGU Store 从本分支读取 mgu-repo.json 并在台架主机上构建，仓库不含 BMW SDK。
 
-十套布局与选择缩略图已内置，包括 Contour、Apex、Glacier、Meridian、Salon、Vector、Quartz、Corsa、Summit 和 Atlas。地图窗口依赖单独的 Maps on cluster 服务和地图信号。预览里的街道与数值是示意数据。
+十一套布局与选择缩略图已内置，包括 Contour、Apex、Glacier、Meridian、Salon、Vector、Quartz、Corsa、Summit、Atlas 和 Virtual。地图窗口依赖单独的 Maps on cluster 服务和地图信号。预览里的街道与数值是示意数据。
 
 首次启动默认 Off，关闭自动启动、模式联动和节日装饰。保留原版手动选择、驾驶模式分配、渲染和信号处理。开启模式联动后 Off 可能仅针对当前模式。不要同时运行其他全屏仪表应用。
+
+## 0.1.5 Virtual
+
+参照 [Audi Anjou 导航章节的 Q5 双表照片](https://blogue.audianjou.com/en/audi-virtual-cockpit/)。双表位置固定，左转速、右车速。沿用现有地图服务，900 × 510 地图窗口两侧由圆表收边，中央下方保留车标空间。未收到地图时，中央显示两个已选读数。参考文章没有同款关地图画面，这一状态是适配方案。地图内容由外部服务提供，未接入奥迪 MMI 和卫星图服务。
+
+左表油量条固定，两个可选读数分别位于左表与顶部。桌面运行 node tools/virtual.js 可再生成表盘和布局，依赖与导航装饰相同。单位和指针共用刻度。仅在软件台架检查，模型会对表盘图层边角和底栏给出可见性警告，实际裁切和告警可见性未经硬件确认。
 
 ## 0.1.4 导航装饰
 
@@ -21,6 +27,7 @@
 | 主题 | 位置 1 | 位置 2 |
 | --- | --- | --- |
 | Apex、Atlas、Contour、Corsa、Salon、Summit、Vector | 左下 | 右下 |
+| Virtual | 左表 | 顶部 |
 | Glacier | 右卡片左下 | 右卡片上方 |
 | Meridian | 右侧，导航时在左下 | 左侧，导航时在右下 |
 | Quartz | 右表下方，导航时在左下 | 右表内，导航时在右下 |

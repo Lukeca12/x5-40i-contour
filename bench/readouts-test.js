@@ -39,7 +39,7 @@ function tap(key) {
 }
 draw();
 const themes = page.slotLayouts();
-assert.strictEqual(themes.length,10);
+assert.strictEqual(themes.length,11);
 for (const name of themes) {
     tap('slots:'+name);
     assert.strictEqual(page.editLayout(),name);

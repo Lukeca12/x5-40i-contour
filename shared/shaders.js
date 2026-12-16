@@ -1757,4 +1757,25 @@ void main() {
 }
 `;
 
-module.exports = { shiftbar: SHIFTBAR, arc: ARC, revbar: REVBAR, lights: LIGHTS, fill: FILL, box: BOX, grid: GRID, segbar: SEGBAR, mdash: MDASH, mtach: MTACH, sdash: SDASH, boxes: BOXES, atext: ATEXT, meter: METER, gmeter: GMETER, revarc: REVARC, tiles: TILES, ribbon: RIBBON, deco: DECO, mview: MVIEW, vdash: VDASH };
+// Annular pointer, clockwise from twelve. Negative values mean no signal.
+const NEEDLE = `
+precision mediump float;
+varying vec2 v_uv;
+uniform float u_value, u_start, u_sweep, u_width;
+uniform vec2 u_size;
+uniform vec3 u_color;
+void main() {
+    vec2 p = (v_uv - 0.5) * u_size;
+    float a = u_start + u_sweep * u_value;
+    vec2 d = vec2(sin(a), -cos(a));
+    float r = dot(p,d);
+    float edge = abs(dot(p,vec2(-d.y,d.x)));
+    float t = clamp((r - u_size.x * 0.265) / (u_size.x * 0.21),0.0,1.0);
+    float thick = mix(u_width, 1.7, t);
+    float mask = smoothstep(0.261,0.274,r/u_size.x)*(1.0-smoothstep(0.47,0.48,r/u_size.x))*step(0.0,u_value);
+    float core = 1.0 - smoothstep(thick-0.9,thick+0.5,edge);
+    float glow = 0.38*(1.0-smoothstep(thick,thick+7.0,edge));
+    gl_FragColor = vec4(u_color+vec3(0.0,0.18,0.12)*(1.0-smoothstep(0.0,1.8,edge)),mask*max(core,glow));
+}
+`;
+module.exports = { needle: NEEDLE, shiftbar: SHIFTBAR, arc: ARC, revbar: REVBAR, lights: LIGHTS, fill: FILL, box: BOX, grid: GRID, segbar: SEGBAR, mdash: MDASH, mtach: MTACH, sdash: SDASH, boxes: BOXES, atext: ATEXT, meter: METER, gmeter: GMETER, revarc: REVARC, tiles: TILES, ribbon: RIBBON, deco: DECO, mview: MVIEW, vdash: VDASH };

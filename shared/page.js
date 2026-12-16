@@ -349,7 +349,7 @@ class Page {
         if (!slots.some((x) => x.id === this.slot)) this.slot = slots[0].id;
         // which layout: chips; Reset on the right
         label(cv, CX, 70, this.layoutName(lay) + ' · readout slots');
-        // Keep the ten theme choices in the left column, clear of Reset and the sensor list.
+        // Keep the theme choices in the left column, clear of Reset and the sensor list.
         const layouts = this.slotLayouts(), columns = 5, rows = Math.ceil(layouts.length / columns);
         layouts.forEach((v, i) => {
             const x = CX + (i % columns) * 115, y = 82 + Math.floor(i / columns) * 42;
