@@ -198,6 +198,7 @@ class ClusterRender extends EventEmitter {
         this.fpsCap = 0;        /* another app's others_fps holding this one's videos (fps_cap); 0: none */
         this.fpsCapApp = '';
         this.hostLayers = false;
+        this.hostHide = false;
         this.layerHosts = new Map();   /* hosts from this app's layers: hosted target -> { into, msg } */
     }
 
@@ -321,6 +322,7 @@ class ClusterRender extends EventEmitter {
             this.othersFps = ev.others_fps === 1;   /* knows a layer's others_fps */
             this.renderState = ev.render_state === 1;   /* takes blend factors, depth_func, color_mask */
             this.samplers = ev.samplers === 1;   /* takes mipmapped sampling, mirror, wrap_u/v, anisotropy */
+            this.hostHide = ev.host_hide === 1;
             this.hostLayers = ev.host_layers === 1;   /* takes a host from layers (host('panel', ...)) */
             this.canvases = ev.canvas === 1;   /* takes canvases and layers drawn in them */
             this.curves = ev.curves === 1;   /* takes interp ease_in, ease_out, ease_in_out, smooth */
@@ -335,7 +337,7 @@ class ClusterRender extends EventEmitter {
             this.ready = true;
             this.backoff = 0;
             /* after the layers, which went at connect */
-            if (this.hostLayers) this.layerHosts.forEach((h) => this._send(h.msg));
+            if (this.hostLayers) this.layerHosts.forEach((h) => { if (!h.msg.hide || this.hostHide) this._send(h.msg); });
             if (this.canvases || this.texts) this._replay(true);
             this._pump();
             this.emit('ready');
@@ -712,7 +714,7 @@ class ClusterRender extends EventEmitter {
         const m = this._hostMsg({ op: 'host', into: into }, opts);
         this.layerHosts.set(opts.target, { into: into, msg: m });   /* into another target: the service moves it */
         /* to an older service nothing: it would refuse it (no such scene) */
-        if (this.ready && this.hostLayers) this._send(m);
+        if (this.ready && this.hostLayers && (!m.hide || this.hostHide)) this._send(m);
         return true;
     }
 
@@ -732,6 +734,7 @@ class ClusterRender extends EventEmitter {
         m.w = opts.w;
         m.h = opts.h;
         m.shown = flag(opts.shown !== false);
+        if (opts.hide === true && opts.shown === false) m.hide = 1;
         /* the part: all four with src_w and src_h, else none (all of it), as the C++ client */
         if (opts.src_w && opts.src_h) {
             m.src_x = opts.src_x || 0;

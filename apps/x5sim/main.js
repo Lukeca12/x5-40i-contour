@@ -17,6 +17,9 @@ const Page = require('./page');
  * count as a crash on the car). */
 function startHud(ctx) {
     try {
+        // Preserve the saved phone map switch from 0.1.5 and earlier.
+        const old = ctx.settings.get('mapInTheme');
+        if (typeof old === 'boolean') ctx.settings.set('mapInTheme', old ? 'carplay' : 'off');
         const hud = new HudApp(ctx);
         hud.start();
         process.on('exit', () => { try { hud.stop(); } catch (e) { /* exiting anyway */ } });

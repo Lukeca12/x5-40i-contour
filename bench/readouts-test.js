@@ -90,3 +90,19 @@ for(const name of themes) { tap('slots:'+name); tap('slots:reset'); }
 assert.deepStrictEqual(new TestHud(ctx).slotPicks,{});
 fs.rmSync(dir, {recursive:true,force:true});
 console.log(themes.length,'themes,',sensors.LIST.length,'choices, units, restart, reset OK');
+// Touch and rotary actions share these targets.
+let selected = 'off';
+const get = ctx.settings.get;
+ctx.settings.get = k => k === 'mapInTheme' ? selected : get(k);
+ctx.settings.set = (k,v) => { assert.strictEqual(k,'mapInTheme'); selected=v; };
+for(const [mode,label] of [['bmw','BMW map'],['carplay','CarPlay map'],['off','Off']]){
+    cv.reset();
+    page.mapTab(cv);
+    cv.targets.find(t=>t.key==='set:mapInTheme').run();
+    cv.reset();
+    page.drawPicker(cv,504);
+    cv.targets.find(t=>t.key==='pick:mapInTheme:'+mode).run();
+    assert.strictEqual(selected,mode);
+    assert.strictEqual(page.tabValue('map'),label);
+}
+console.log('Map picker OK');

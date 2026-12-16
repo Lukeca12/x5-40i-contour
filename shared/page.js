@@ -222,7 +222,7 @@ class Page {
             const p = this.hud.placeInfo();
             return (p.x || p.y ? 'moved' : 'centred') + ' · ' + Math.round(p.scale * 100) + ' %';
         }
-        if (id === 'map') return this.get('mapInTheme') ? 'Phone map · on' : 'Phone map · off';
+        if (id === 'map') return this.valueText('mapInTheme');
         if (id === 'badge') return badges.text(this.get('badge'), this.get('badgeBMW') === true) || 'none';
         if (id === 'alerts') { const n = WARN_KEYS.filter((k) => this.get(k) > 0).length; return n ? n + ' warning' + (n > 1 ? 's' : '') + ' on' : 'warnings off'; }
         if (id === 'gmeter') return this.optLabel('gRange', this.get('gRange')) + ' · trail ' + this.optLabel('gTrail', this.get('gTrail')).toLowerCase();
@@ -441,21 +441,18 @@ class Page {
         label(cv, CX, 70, 'Navigation map on the cluster');
         let y = 84;
         const w = CW * 0.6;
-        y = this.toggleRow(cv, CX, y, w, 'Show phone map in all themes', 'mapInTheme');
-        // live state from waze.js: the map showing, waiting, the Waze app busy, Waze on Cluster missing
-        const info = this.hud.waze ? this.hud.waze.info() : { text: 'Not available in this app', up: false, ok: false };
-        let text = info.text;
-        if (this.get('mapInTheme') && !this.hud.mapLayout && this.hud.activeName !== 'off') text = 'This layout has no map window';
+        y = this.pickRow(cv, CX, y, w, 'Map source', 'mapInTheme');
+        const info = this.hud.mapInfo();
+        const text = info.text;
         glass(cv, CX, y, w, 46, false);
         cv.circle(CX + 26, y + 23, 7, info.up ? C.live : info.ok ? C.dim : '#e0a340');
         cv.text(text, CX + 46, y + 30, 18, info.up ? C.live : C.text, { literal: true });
         y += 54;
         note(cv, CX, y + 26, [
-            'All ten themes can show the phone map. Start navigation on the connected phone.',
-            'Supported CarPlay apps include Apple Maps, Google Maps and Waze.',
-            'Requires Maps on cluster (waze-on-cluster 0.14.5+) and cluster-render 0.8.2+.',
-            'Check CarPlay status in Maps on cluster if no map appears.',
-            'Turn this off to return the map to its usual place.',
+            'BMW uses the original instrument cluster view. In iDrive, select:',
+            'Displays > Instrument cluster > Central display area > Map view.',
+            'CarPlay uses the phone feed from Maps on cluster. Select Cluster there.',
+            'Off closes this window. Phone and BMW navigation keep running.',
         ]);
     }
 

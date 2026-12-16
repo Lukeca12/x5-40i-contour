@@ -122,10 +122,10 @@ function hostEval() {
     }
 }
 function hostBroadcast(m) {
-    const ev = m ? { ev: 'host', target: 'map', into: m.into, shown: 1, x: m.x, y: m.y, w: m.w, h: m.h, src_x: m.src_x, src_y: m.src_y, src_w: m.src_w, src_h: m.src_h }
+    const ev = m ? { ev: 'host', target: 'map', into: m.into, shown: m.hide && !m.shown ? 0 : 1, x: m.x, y: m.y, w: m.w, h: m.h, src_x: m.src_x, src_y: m.src_y, src_w: m.src_w, src_h: m.src_h }
         : { ev: 'host', target: 'map', into: '', shown: 0, x: 0, y: 0, w: 0, h: 0, src_x: 0, src_y: 0, src_w: 0, src_h: 0 };
     renderSocks.forEach((s) => writeEv(s, ev));
-    if (HOSTED_FILE) { try { fs.writeFileSync(HOSTED_FILE, m ? '1' : '0'); } catch (e) { /* no folder */ } }
+    if (HOSTED_FILE) { try { fs.writeFileSync(HOSTED_FILE, m && ev.shown ? '1' : '0'); } catch (e) { /* no folder */ } }
     log('info', 'renderer: map ' + (m ? 'hosted on ' + m.into + ' at ' + m.x + ',' + m.y + ' ' + m.w + 'x' + m.h + (m.src_w ? ', the map\'s ' + m.src_w + 'x' + m.src_h + ' at ' + m.src_x + ',' + m.src_y : '') : 'on its own slot'));
 }
 function hostEnd(why) {
@@ -249,7 +249,7 @@ const renderServer = net.createServer((sock) => {
             st.app = m.app || '?';
             if (m.proto !== 1) bad('hello proto ' + m.proto + ', service speaks 1');
             log('info', 'renderer: hello from ' + st.app + ' (proto ' + m.proto + ')');
-            writeEv(sock, Object.assign({ ev: 'hello', backend: 'bench', targets: Object.keys(TARGETS).join(',') }, HOST_LAYERS ? { host_layers: 1 } : {}));
+            writeEv(sock, Object.assign({ ev: 'hello', backend: 'bench', targets: Object.keys(TARGETS).join(',') }, HOST_LAYERS ? { host_layers: 1, host_hide: process.env.BENCH_HOST_HIDE === '0' ? 0 : 1 } : {}));
             return;
         }
         if (!st.hello) return bad(m.op + ' before hello');

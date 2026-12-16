@@ -4,9 +4,21 @@
 
 本分支按 [Bimmer Lab Cluster Themes 0.19.11](https://github.com/bimmer-lab/apps/tree/bfecc14c23053159a461fe39f8977fa9686d66bf/apps/cluster_themes) 的 MGU Store 分支格式组织。应用 ID 为 `x5sim`，使用原版 cluster-render。MGU Store 从本分支读取 mgu-repo.json 并在台架主机上构建，仓库不含 BMW SDK。
 
-十一套布局与选择缩略图已内置，包括 Contour、Apex、Glacier、Meridian、Salon、Vector、Quartz、Corsa、Summit、Atlas 和 Virtual。地图窗口依赖单独的 Maps on cluster 服务和地图信号。预览里的街道与数值是示意数据。
+十一套布局与选择缩略图已内置，包括 Contour、Apex、Glacier、Meridian、Salon、Vector、Quartz、Corsa、Summit、Atlas 和 Virtual。手机地图窗口依赖单独的 Maps on cluster 服务和地图信号。预览里的街道与数值是示意数据。
 
 首次启动默认 Off，关闭自动启动、模式联动和节日装饰。保留原版手动选择、驾驶模式分配、渲染和信号处理。开启模式联动后 Off 可能仅针对当前模式。不要同时运行其他全屏仪表应用。
+
+## 0.1.6 地图来源
+
+中控进入 **Map → Map source**。十一套主题共用选择，重启后保留。旧版打开手机地图的设置会迁移到 CarPlay map，旧版关闭和新安装均为 Off。
+
+- **BMW map** 使用 iDrive 的原厂仪表图层。先在 iDrive 的 Displays → Instrument cluster → Central display area 选择 Map view。应用只打开原厂区域，不能替车机启动导航、切换原厂页面或识别该区域的画面。原厂叠加信息也可能可见。
+- **CarPlay map** 使用 Maps on cluster 的手机地图流。在该应用的 Show on 中选择 Cluster 或 Cluster and HUD，并连接 CarPlay。显示内容由当前投屏源提供，应用不强制切换手机或导航提供方。没有可用地图时显示无地图布局。
+- **Off** 关闭主题地图窗口，不结束导航。Virtual 保留双表，中央恢复两个自定义读数。切换三种模式时 Virtual 不重建仪表图层。
+
+BMW map 通过 [cluster-render 的隐藏托管协议](https://github.com/robertnisipeanu/idrive-apps/blob/main/native/cluster-render/PROTOCOL.md#hosting-from-layers) 暂时让手机地图让出原厂区域。请使用支持 host_layers 和 host_hide 的 Cluster renderer 及支持隐藏托管的 Maps on cluster。旧渲染器只在手机地图服务报告 off 或 unsupported 时开放原厂窗口，否则需更新渲染器。BMW 的原厂地图位置固定，Virtual 可见区域为 900 × 480，CarPlay 窗口为 900 × 510。
+
+软件台架检查覆盖地图选择菜单、读数、图层和窗口切换。台架模拟托管协议，不验证真实 BMW 或 CarPlay 画面。仅供独立硬件台架。
 
 ## 0.1.5 Virtual
 

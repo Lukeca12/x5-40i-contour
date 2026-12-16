@@ -2,7 +2,7 @@
   "id": "x5sim",
   "title": "X5 Contour Bench",
   "description": "Only for a detached ID7 MGU and cluster bench. 11 themes. Requires cluster-render. May show simulated driving data or obscure alerts. Never use in a vehicle.",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "vendor": "custom",
   "loggingId": "X5SM",
   "autostart": false,
@@ -476,9 +476,14 @@
     },
     {
       "key": "mapInTheme",
-      "label": "Show phone map in all themes",
-      "type": "bool",
-      "default": false
+      "label": "Map source",
+      "type": "choice",
+      "default": "off",
+      "options": [
+        ["bmw", "BMW map"],
+        ["carplay", "CarPlay map"],
+        ["off", "Off"]
+      ]
     },
     {
       "key": "units",

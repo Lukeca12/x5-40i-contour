@@ -606,6 +606,10 @@ class HudApp {
             if (['hudLayout', 'inComfort', 'inSport', 'inEco', 'inHybrid', 'inElectric', 'byMode'].indexOf(key) >= 0 && this.screen.yielded) this.screen.release();
             if (PLACE_KEYS.indexOf(key) >= 0) this._guard('place', () => this._place());
             else if (LIVE_KEYS.indexOf(key) >= 0) this.widgets.forEach((x) => { x.last = null; });
+            else if (key === 'mapInTheme' && this.mapLive && this.mapLayout) {
+                this._wazeWant();
+                this._mapLive();
+            }
             else if (key === 'autoStart') { /* read by main.js at the next start only */ }
             else if (key !== 'demo') this._rebuild(); else this._status();
         });
@@ -727,8 +731,11 @@ class HudApp {
 
     /** A setting's value, or its default when the saved value isn't one the schema allows. */
     setting(key) {
-        // "mapUp": not saved, the Waze map is showing inside the theme now (the setting on, waze.js says so)
-        if (key === 'mapUp') return !!(this.waze && this.waze.up && this.ctx.settings.get('mapInTheme') === true);
+        if (key === 'mapUp') {
+            const mode = this.setting('mapInTheme');
+            if (mode === 'bmw') return this._stockWindow();
+            return !!(mode === 'carplay' && this.waze && this.waze.up);
+        }
         // "ribScale": not saved, the Ribbon's scale numbers to show: thousands on the bar, "c" while the camera dip is on
         if (key === 'ribScale') return String(this._barMax() / 1000) + (this._cameraOn() ? 'c' : '');
         const s = this.ctx.settings.item(key);
@@ -878,16 +885,21 @@ class HudApp {
         });
         c.on('disconnected', () => {
             this.log.warn('cluster-render disconnected' + tag + ', client will retry');
-            if (ci === this.hostCi && this.waze) this.waze.hostState(null);
+            if (ci === this.hostCi && this.waze) {
+                this.waze.hostState(null);
+                this._stockChanged(false);
+            }
             this._status();
         });
         // the Waze map hosted in the theme's window (_mapHost): our host's state, and where the map is
         c.on('hosting', (target, ev) => {
             if (target !== 'map' || ci !== this.hostCi || !this.waze) return;
+            if (this.hidePhone && ev.state !== 'live') this._stockChanged(false);
             this.waze.hostState(ev.state, (ev.reason || '') + (ev.by ? ' (' + ev.by + ')' : ''));
         });
         c.on('host', (target, ev) => {
             if (target !== 'map' || ci !== 0) return;
+            this._stockChanged(this.hidePhone && ev.into === 'panel' && ev.shown === 0);
             this.log.info('cluster-render: the map ' + (ev.into ? 'hosted on ' + ev.into + ' at ' + ev.x + ',' + ev.y + ' ' + ev.w + 'x' + ev.h + (ev.shown === 0 ? ', shown nowhere' : '') : 'on its own slot'));
         });
         c.on('layer', (ref, state, reason) => {
@@ -982,12 +994,46 @@ class HudApp {
         this.screen.start();
     }
 
-    /** Waze's map on the panel only while the setting is on and the theme shown has a map window. */
+    // The native image is behind the panel. Do not expose an active phone feed
+    // in BMW mode until the renderer confirms the map producer has yielded.
+    _stockWindow() {
+        if (!this.waze) return false;
+        if (this.client.hostLayers && this.client.hostHide) return !!this.stockHidden;
+        const s = this.waze.st;
+        return !!(s && (s.state === 'off' || s.state === 'unsupported'));
+    }
+
+    _stockChanged(hidden) {
+        if (this.stockHidden === !!hidden) return;
+        this.stockHidden = !!hidden;
+        if (this.setting('mapInTheme') !== 'bmw') return;
+        // Coalesce the temporary waiting/live pair while a decorated layout rebuilds.
+        clearTimeout(this.stockTimer);
+        this.stockTimer = setTimeout(() => this._guard('stock map', () => {
+            if (!this.started || !this.mapLayout || this.setting('mapInTheme') !== 'bmw') return;
+            if (this.mapShown !== this.setting('mapUp')) {
+                if (this.mapLive) this._mapLive(); else this._rebuild();
+            } else this._status();
+        }), 100);
+    }
+
+    mapInfo() {
+        const mode = this.setting('mapInTheme');
+        if (!this.mapLayout) return { text: 'Choose a cluster theme to use the map window', ok: true };
+        if (mode === 'off') return { text: 'Map window closed', ok: true };
+        if (mode === 'carplay') return this.waze.info();
+        if (this._stockWindow()) return { text: 'BMW window open. Select Map view in iDrive.', up: true, ok: true };
+        if (!this.client.hostLayers || !this.client.hostHide)
+            return { text: 'Update Cluster renderer or turn off Maps on cluster', ok: false };
+        return { text: 'Waiting for the phone map to release the BMW window', ok: false };
+    }
+
     _wazeWant() {
         if (!this.waze) return;
-        const on = !!(this.started && this.setting('mapInTheme') === true && this.mapLayout);
-        this.waze.want(on);
-        this._mapHost(on ? this.mapRect : null);
+        const mode = this.started && this.mapLayout ? this.setting('mapInTheme') : 'off';
+        const hide = mode === 'bmw' && this.client.hostLayers && this.client.hostHide;
+        this.waze.want(mode === 'carplay');
+        this._mapHost(mode === 'carplay' || hide ? this.mapRect : null, hide);
     }
 
     /**
@@ -1015,17 +1061,19 @@ class HudApp {
      * Ask cluster-render to host Waze's map in the theme's window (r from _mapHostRect), or end it (null). Sent only when
      * it changes; the client keeps it and sends it again after a reconnect, and only to a service with host_layers.
      */
-    _mapHost(r) {
+    _mapHost(r, hide) {
         if (!this.waze || this.target !== 'panel') return;
-        const key = r ? [r.conn, r.x, r.y, r.w, r.h, r.src_x, r.src_y, r.src_w, r.src_h].join(',') : '';
+        const key = r ? [hide ? 1 : 0, r.conn, r.x, r.y, r.w, r.h, r.src_x, r.src_y, r.src_w, r.src_h].join(',') : '';
         if (key === this.hostKey) return;
         if (this.hostCi !== null && this.clients[this.hostCi]) this.clients[this.hostCi].unhost('map');
         const was = this.hostKey;
+        this.hidePhone = !!(r && hide);
+        this.stockHidden = false;
         this.hostKey = key;
         this.hostCi = r ? r.conn : null;
         this.waze.hostState(null);
         if (!r) { if (was) this.log.info('waze: map host ended'); return; }
-        this._clientAt(r.conn).host('panel', { target: 'map', x: r.x, y: r.y, w: r.w, h: r.h, src_x: r.src_x, src_y: r.src_y, src_w: r.src_w, src_h: r.src_h });
+        this._clientAt(r.conn).host('panel', { target: 'map', shown: !hide, hide: !!hide, x: r.x, y: r.y, w: r.w, h: r.h, src_x: r.src_x, src_y: r.src_y, src_w: r.src_w, src_h: r.src_h });
         this.log.info('waze: map host at ' + r.x + ',' + r.y + ' ' + r.w + 'x' + r.h + ', the map\'s ' + r.src_w + 'x' + r.src_h + ' at ' + r.src_x + ',' + r.src_y +
             ', connection ' + (r.conn + 1) + (this.clients[r.conn].ready ? (this.clients[r.conn].hostLayers ? '' : ' (kept: this cluster-render can\'t host)') : ' (sent once connected)'));
     }
@@ -1344,7 +1392,7 @@ class HudApp {
 
     _status() {
         // the Waze map's state rides along while that setting is on (and redraws the page's Map tab when it changes)
-        const s = this.statusText() + (this.waze && this.setting('mapInTheme') === true ? '; Waze: ' + this.waze.info().text : '');
+        const s = this.statusText() + (this.waze && this.setting('mapInTheme') !== 'off' ? '; Map: ' + this.mapInfo().text : '');
         const d = this.modeDiagLines().join('\n');
         if (s === this.lastStatus && d === this.lastDiag) return;
         this.lastStatus = s; this.lastDiag = d;
@@ -1988,6 +2036,7 @@ class HudApp {
         // "mapLive" holds only while nothing else changes with the map (a widget toggled on mapUp needs the rebuild)
         this.mapLive = layout.mapLive === true && !layout.widgets.some((w) => typeof w.toggle === 'string' && w.toggle.indexOf('mapUp') >= 0);
         this._wazeWant();
+        this.mapShown = this.setting('mapUp');
         this.layoutSlots = layout.slots || [];
         this.layoutTheme = layout.theme && THEMES[layout.theme] ? layout.theme : null;
         this.themeName = this._themeName();
@@ -2554,6 +2603,13 @@ class HudApp {
         const h = w.hole && on ? w.hole : null;
         if (!h) return [0, 0, 0, 0];
         const inset = isNum(w.holeInset) ? w.holeInset : 6;
+        if (w.holeWhen === 'mapUp' && this.setting('mapInTheme') === 'bmw') {
+            // Native map is fixed; never reveal stock gauges outside its slot.
+            const left = Math.max(h[0] + inset, MAP_SLOT[0]), top = Math.max(h[1] + inset, MAP_SLOT[1]);
+            const right = Math.min(h[0] + h[2] - inset, MAP_SLOT[0] + MAP_SLOT[2]);
+            const bottom = Math.min(h[1] + h[3] - inset, MAP_SLOT[1] + MAP_SLOT[3]);
+            return [left - w.x, top - w.y, Math.max(0, right - left), Math.max(0, bottom - top)];
+        }
         return [h[0] + inset - w.x, h[1] + inset - w.y, Math.max(0, h[2] - 2 * inset), Math.max(0, h[3] - 2 * inset)];
     }
 

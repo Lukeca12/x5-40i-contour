@@ -47,7 +47,7 @@ function checkTrim(name, layers, enabled) {
 (async()=>{
  await set('byMode',false);
  await set('keepStrip',false);
- await set('mapInTheme',false);
+ await set('mapInTheme','off');
  await condition(10);
  await sleep(600);
  for(const [name] of spec.settings[0].options.slice(1)){
@@ -64,7 +64,7 @@ function checkTrim(name, layers, enabled) {
   assert(layers.length>0 && layers.every(l=>l.state==='shown') && pixels<16777216);
  }
  if(process.env.TEST_MAP){
-  await set('mapInTheme', true);
+  await set('mapInTheme', 'carplay');
   for (const [name] of spec.settings[0].options.slice(1)) {
    await set('hudLayout',name);
    await sleep(2200);
@@ -85,7 +85,20 @@ function checkTrim(name, layers, enabled) {
    }
    console.log(name,'map OK');
   }
-  await set('mapInTheme',false);
+  // Virtual stays mounted. Only its map aperture and centre readouts change.
+  const original=(await scene()).layers.map(l=>[l.key,l.x,l.y,l.w,l.h]);
+  for(const [mode,window] of [
+   ['bmw',[510,120,900,480]], ['off',[0,0,0,0]], ['bmw',[510,120,900,480]],
+   ['carplay',[510,105,900,510]], ['off',[0,0,0,0]]]){
+   await set('mapInTheme',mode);
+   await sleep(mode==='carplay'?2600:900);
+   const {layers}=await scene();
+   assert.deepStrictEqual(layers.map(l=>[l.key,l.x,l.y,l.w,l.h]),original,'Virtual moved or rebuilt in '+mode);
+   const frame=layers.find(l=>l.w===1920 && l.y===0 && l.uniforms && l.uniforms.u_hole);
+   assert.deepStrictEqual(frame.uniforms.u_hole.v,window,mode+' aperture '+JSON.stringify(frame.uniforms.u_hole.v));
+   assert(layers.every(l=>l.state==='shown'));
+   console.log('Virtual',mode,'OK');
+  }
  }
  await set('keepStrip',true);
  await sleep(900);
