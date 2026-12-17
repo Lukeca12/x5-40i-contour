@@ -171,3 +171,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+X5 Contour 0.1.7
+The compact directions card uses the Redline navigation code credited in item 1.
+The digit and label atlases and faces use Manrope, Barlow Condensed, Exo 2,
+Orbitron and Cormorant Garamond. See licenses/ for their SIL OFL 1.1
+copyright and license texts.

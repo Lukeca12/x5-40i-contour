@@ -160,7 +160,7 @@
  *             3 s, a reply asked before a route change is dropped, no arrow while two phones claim a route, a direction
  *             the car's catalog doesn't name is a dot (never a guessed arrow), BMW's event list is asked once a second
  *             only while a route runs and a nav widget is up with the directions on, with a back-off after failures.
- *             nav.js and hud_nav.js are loaded only when a layout has a nav widget (Cluster Themes never does).
+ *             nav.js and hud_nav.js are loaded only when a layout has a nav widget (X5 uses the compact card).
  *             Proven by Redline with CarPlay / Apple Maps only; Waze over CarPlay sends the car no turns.
  *             Any text or badge with "navHide": true is drawn empty while the nav widget shows a turn (a layout with no
  *             free corner puts the directions over something less needed then).
@@ -1894,6 +1894,7 @@ class HudApp {
             }
             case 'gBest': return this.gBest.total > 0 ? this.gBest.total.toFixed(2) : '--';
             case 'gMax': return this._gRange(null).toFixed(1);
+            case 'rpmK': return isNum(this.rpmShown) ? (this.rpmShown / 1000).toFixed(1) : '--';
             case 'rpm': case 'rpm10': return isNum(this.rpmShown) ? String(this.rpmShown) : (tok === 'rpm' ? '--' : '----');
             case 'shiftAt': return String(this._shift().rpm);
             case 'lastShift': return this.score.last ? String(this.score.last.rpm) : '--';
@@ -2244,7 +2245,7 @@ class HudApp {
             c = this._clientAt(this._connOf(w));
             const base = { target: this.target, klass: w.class || 'content', z: w.z || 0, x: w.x, y: w.y, w: w.w, h: w.h };
             if (IMAGE_TYPES[w.type]) ref = c.image(Object.assign({ iw: w.w, ih: w.h }, w.type === 'nav' ? this._navImage(w) : null, base));
-            else ref = c.effect(Object.assign({ fs: w.type === 'swatch' ? calibration.SWATCH : w.type === 'arc' && w.needle ? shaders.needle : shaders[w.type] }, base));
+            else ref = c.effect(Object.assign({ fs: w.type === 'swatch' ? calibration.SWATCH : w.type === 'arc' && w.fitBar ? shaders.fitBars : w.type === 'arc' && w.needle ? shaders.needle : shaders[w.type] }, base));
             if (!ref) { this.log.warn('widget "' + w.id + '": layer refused'); return; }
             this.placed.push({ c, ref, x: w.x, y: w.y, w: w.w, h: w.h });
         }
@@ -2455,6 +2456,7 @@ class HudApp {
             c.uniform(ref, 'u_peak', [-1]);
             c.uniform(ref, 'u_peakC', rgb(color(t, w.peakColor || 'fg')));
         } else if (w.type === 'arc') {
+            if (w.fitBar) c.uniform(ref, 'u_style', [w.fitBar]);
             c.uniform(ref, 'u_size', [w.w, w.h]);
             c.uniform(ref, 'u_peak', [-1]);
             c.uniform(ref, 'u_peakC', rgb(color(t, w.peakColor || 'fg')));
@@ -3033,28 +3035,30 @@ class HudApp {
     /** The nav widget's image: the picture's own size, scaled into the widget's box when that is another size. */
     _navImage(w) {
         const P = this._navMods().Pic;
+        if (w.compact) return { iw: w.w, ih: w.h, sampling: 'nearest' };
         return { iw: P.NW, ih: P.NH, sampling: w.w === P.NW && w.h === P.NH ? 'nearest' : 'bilinear' };
     }
     _navCreate(x) {
         const M = this._navMods();
-        x.cv = new M.Canvas(M.Pic.NW, M.Pic.NH);
+        x.cv = x.w.compact ? new M.Canvas(x.w.w, x.w.h) : new M.Canvas(M.Pic.NW, M.Pic.NH);
         this._navSource();
     }
     /** At most every TEXT_MS: what to show now; the picture redrawn only when that changed, only the changed rect sent. */
     _navUpdate(x, now, force) {
         if (!force && now - x.lastPaint < TEXT_MS) return;
         x.lastPaint = now;
-        const M = this._navMods(), v = this._navSource().view(this._navMode()), m = v && v.show;
+        const M = this._navMods(), v = this._navSource().view(this._navMode()), m = v && v.show && (!x.w.compact || this.setting('mapUp')) ? v.show : null;
         const opts = { color: color(this.theme, x.w.color || 'fg'), align: x.w.align === 'left' ? 'left' : 'right' };
         this.navShown = !!m;
         const key = m ? M.Pic.navKey(m, opts) : '';
         if (!force && key === x.last) return;
         x.last = key;
-        M.Pic.drawNav(x.cv, m || null, opts);
+        if (x.w.compact) M.Pic.drawCompact(x.cv, m);
+        else M.Pic.drawNav(x.cv, m || null, opts);
         const buf = Buffer.from(x.cv.d), was = x.px;
         x.px = buf;
         if (!was) { x.c.pixels(x.ref, null, buf); return; }
-        const c = changes(was, buf, M.Pic.NW, M.Pic.NH);
+        const c = changes(was, buf, x.w.compact ? x.w.w : M.Pic.NW, x.w.compact ? x.w.h : M.Pic.NH);
         if (c) x.c.pixels(x.ref, [c.rect], c.px);
     }
 

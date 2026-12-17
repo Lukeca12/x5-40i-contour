@@ -33,16 +33,11 @@ async function scene() {
     await reader.cancel();
   }
 }
-function checkTrim(name, layers, enabled) {
- const layout = require('./apps/x5sim/hud/layouts/'+name+'.json');
- const parts = layout.widgets.filter(w=>w.id.startsWith('map_trim_'));
- assert.equal(parts.length, name==='virtual'?0:name==='atlas'?2:4);
- for (const w of parts) {
-  assert(w.x+w.w<=348 || w.x>=1572 || w.y+w.h<=72 || w.y>=612, name+' trim covers map');
-  assert(w.y+w.h<=660 && w.toggle==='mapUp');
-  const live=layers.some(l=>l.kind==='image' && l.x===w.x && l.y===w.y && l.w===w.w && l.h===w.h && l.z===w.z);
-  assert.strictEqual(live,enabled,name+' '+w.id);
- }
+function checkTrim(name, layers) {
+ if(name==='virtual') return;
+ const face=layers.filter(l=>l.kind==='image' && l.x===0 && l.y===0 && l.w===1920 && l.h===660 && l.z===2);
+ assert.equal(face.length,1,name+' missing face');
+ assert(layers.some(l=>l.kind==='image' && l.w===348 && l.h===62 && l.y>=122),name+' compact navigation');
 }
 (async()=>{
  await set('byMode',false);
@@ -54,7 +49,7 @@ function checkTrim(name, layers, enabled) {
   await set('hudLayout', name);
   await sleep(950);
   const {layers,pixels}=await scene();
-  checkTrim(name,layers,false);
+  checkTrim(name,layers);
   const rects=layers.map(l=>[l.x,l.y,l.w,l.h].join(','));
   for(const rect of ['0,0,1920,660','0,660,1380,60','1460,660,460,60']) {
    assert(rects.includes(rect),name+' missing '+rect);
@@ -69,7 +64,7 @@ function checkTrim(name, layers, enabled) {
    await set('hudLayout',name);
    await sleep(2200);
    const {layers,pixels}=await scene();
-   checkTrim(name,layers,true);
+   checkTrim(name,layers);
    assert(pixels<16777216,name+' exceeds image budget');
    assert.deepStrictEqual(layers.find(l=>l.w===1920 && l.y===0 && l.uniforms && l.uniforms.u_hole).uniforms.u_hole.v,name==="virtual"?[510,105,900,510]:[348,72,1224,540]);
    assert(layers.every(l=>l.state==='shown'));
@@ -99,6 +94,40 @@ function checkTrim(name, layers, enabled) {
    assert(layers.every(l=>l.state==='shown'));
    console.log('Virtual',mode,'OK');
   }
+  // Native map remains in its original slot. Check every new face with the original strip.
+  await set('keepStrip', true);
+  await set('mapInTheme','bmw');
+  await set('units','us');
+  await send('nav',{scenario:'turn'});
+  for (const [name] of spec.settings[0].options.slice(1)) {
+   if(name==='virtual') continue;
+   await set('hudLayout',name);
+   await sleep(1200);
+   const {layers,pixels}=await scene();
+   checkTrim(name,layers);
+   assert(layers.every(l=>l.state==='shown' && l.y+l.h<=660),name+' native strip');
+   assert(pixels<16777216,name+' native memory');
+   const frame=layers.find(l=>l.y===0 && l.w===1920 && l.uniforms && l.uniforms.u_hole);
+   assert.deepStrictEqual(frame.uniforms.u_hole.v,[416,120,1088,480],name+' BMW aperture');
+   console.log(name,'BMW, US, stock strip OK');
+  }
+  async function cardVisible() {
+   const {layers}=await scene();
+   const card=layers.find(l=>l.kind==='image' && l.w===348 && l.h===62);
+   const r=await fetch(base+'/px?'+new URLSearchParams({key:card.key,x:0,y:0,w:348,h:62}));
+   const px=Buffer.from(await r.arrayBuffer());
+   assert.equal(px.length,348*62*4);
+   return px.some((b,i)=>i%4===3 && b>0);
+  }
+  await send('nav',{scenario:'roundabout'});
+  await sleep(1800);
+  assert(await cardVisible(),'missing turn guidance');
+  await set('mapInTheme','off');
+  await sleep(1000);
+  assert(!await cardVisible(),'turn card visible with map disabled');
+  await send('nav',{scenario:'off'});
+  await set('units','metric');
+  console.log('Compact directions OK');
  }
  await set('keepStrip',true);
  await sleep(900);

@@ -2,7 +2,7 @@
   "id": "x5sim",
   "title": "X5 Contour Bench",
   "description": "Only for a detached ID7 MGU and cluster bench. 11 themes. Requires cluster-render. May show simulated driving data or obscure alerts. Never use in a vehicle.",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "vendor": "custom",
   "loggingId": "X5SM",
   "autostart": false,
@@ -34,7 +34,9 @@
     "shift_cue.js",
     "smart_temps.js",
     "hud_holiday.js",
-    "garland.js"
+    "garland.js",
+    "nav.js",
+    "hud_nav.js"
   ],
   "signals": {
     "de.bmw.infotainment.vehicle.CDS": {
@@ -96,6 +98,36 @@
     "de.bmw.infrastructure.VehicleCondition": {
       "VehicleCondition": "s",
       "_optional": "the car switching off: no new layer while it does (cluster-render's switch-off guard)"
+    },
+    "de.bmw.infotainment.navigation.guiding.Guidance": {
+      "_optional": "cluster directions: the route state, BMW navigation's turns and lanes",
+      "_instances": "Main_Instance",
+      "guidanceState": "rs",
+      "guidingProvider": "rs",
+      "conclusiveDart": "rs",
+      "currentLaneGuiding": "rs"
+    },
+    "de.bmw.infotainment.navigation.guiding.GuidanceEventList": {
+      "_optional": "cluster directions: the phone's turns (CarPlay, Android Auto)",
+      "_instances": "Main_Instance",
+      "_methods": [
+        "queryContent"
+      ]
+    },
+    "de.bmw.infotainment.navigation.projectedmodeguiding.ProjectedModeGuiding": {
+      "_optional": "cluster directions: the phone's lanes",
+      "_instances": "Main_Instance",
+      "currentLaneGuiding": "rs"
+    },
+    "de.bmw.infotainment.a4a.carplay.CarPlayManager": {
+      "_optional": "cluster directions: whether CarPlay is guiding",
+      "_instances": "CarPlayManagerInst1",
+      "projectedGuidanceActive": "rs"
+    },
+    "de.bmw.infotainment.sdi.aap.androidautoprojectedmanager.AndroidAutoProjectedManager": {
+      "_optional": "cluster directions: whether Android Auto is guiding",
+      "_instances": "AndroidAutoProjectedManagerInst1",
+      "projectedGuidanceActive": "rs"
     }
   },
   "screens": [
@@ -480,9 +512,18 @@
       "type": "choice",
       "default": "off",
       "options": [
-        ["bmw", "BMW map"],
-        ["carplay", "CarPlay map"],
-        ["off", "Off"]
+        [
+          "bmw",
+          "BMW map"
+        ],
+        [
+          "carplay",
+          "CarPlay map"
+        ],
+        [
+          "off",
+          "Off"
+        ]
       ]
     },
     {

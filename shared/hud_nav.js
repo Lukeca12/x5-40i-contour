@@ -578,4 +578,17 @@ const TURN_DIRECTIONS = ['STRAIGHT_ON', 'SLIGHT_LEFT', 'LEFT', 'HARD_LEFT', 'UTU
 const SAMPLE = { kind: 'turn', dir: 'STRAIGHT_ON', dist: '700', unit: 'm', road: 'Example Road',
         lanes: { lanes: [{ follow: 'STRAIGHT_ON', others: [], hi: true, info: 'NONE' }, { follow: 'STRAIGHT_ON', others: [], hi: true, info: 'NONE' }, { follow: 'NONE', others: ['RIGHT'], hi: false, info: 'NONE' }], rec: 1, markers: ['SOLID', 'DASHED', 'DASHED', 'SOLID'] } };
 
-module.exports = { wrap, gapText, roundaboutPlan, roundaboutGeom, laneWindow, HEAD_RUN, drawLaneArrows, drawNav, drawArrow, navKey, foldText, shapeOf, exitAngleOf, SAMPLE, NW, NH, TURN_DIRECTIONS };
+// Single-line card for the space below the X5 camera cut-out (348 x 62).
+function drawCompact(cv, m) {
+    cv.clear();
+    if (!m) return;
+    const dist = m.dist ? String(m.dist) + (m.unit ? ' ' + m.unit : '') : '';
+    const road = foldText(m.road || '');
+    cv.roundRect(0, 0, 348, 62, 31, '#09131ef5');
+    drawArrow(cv, m, 34, 31, 0.54, '#79bfff', '#394556');
+    const width = dist ? cv.text(fit(cv, dist, 24, 122, DOPTS), 64, 40, 24, '#ffffff', DOPTS) : 0;
+    const start = width ? 88 + width : 64;
+    if (road) cv.text(fit(cv, road, 22, 332 - start, ROPTS), start, 39, 22, '#eef6ff', ROPTS);
+}
+
+module.exports = { drawCompact, wrap, gapText, roundaboutPlan, roundaboutGeom, laneWindow, HEAD_RUN, drawLaneArrows, drawNav, drawArrow, navKey, foldText, shapeOf, exitAngleOf, SAMPLE, NW, NH, TURN_DIRECTIONS };

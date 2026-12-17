@@ -2,12 +2,24 @@
   "schemaVersion": 2,
   "name": "Vector",
   "theme": "minimal",
-  "mapLive": false,
+  "mapLive": true,
+  "packWaste": 1.55,
+  "slots": [
+    {
+      "id": "1",
+      "where": "Lower left",
+      "default": "fuel"
+    },
+    {
+      "id": "2",
+      "where": "Bottom row",
+      "default": "range"
+    }
+  ],
   "widgets": [
     {
       "id": "frame",
       "type": "fill",
-      "class": "content",
       "z": 0,
       "x": 0,
       "y": 0,
@@ -27,265 +39,250 @@
       ],
       "holeWhen": "mapUp",
       "holeInset": 0,
-      "holeRadius": 0
+      "holeRadius": 0,
+      "class": "content"
     },
     {
-      "class": "content",
-      "id": "speed",
+      "id": "x5_vector_fit",
+      "type": "icon",
+      "icon": "x5_vector_fit",
+      "own": true,
+      "conn": 0,
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 660,
+      "z": 2,
+      "class": "content"
+    },
+    {
       "type": "text",
-      "font": "d7_big",
       "text": "{{speed}}",
+      "x": 160,
+      "y": 240,
+      "w": 322,
+      "h": 138,
+      "font": "fit_vector_132",
+      "spacing": 0,
+      "fit": [
+        "b_val",
+        "v_artist",
+        "v_label",
+        "m_label"
+      ],
+      "align": "center",
+      "z": 4,
       "color": [
-        86,
-        187,
+        244,
+        248,
         255,
         255
       ],
-      "x": 224,
-      "y": 255,
-      "w": 524,
-      "h": 175,
-      "z": 4,
-      "align": "center",
-      "conn": 0,
-      "toggle": "!mapUp"
+      "conn": 1,
+      "id": "text0",
+      "class": "content"
     },
     {
-      "class": "content",
-      "id": "unit",
       "type": "text",
-      "font": "m_label",
       "text": "{{u:speed}}",
+      "x": 250,
+      "y": 396,
+      "w": 138,
+      "h": 27,
+      "font": "fit_caption",
+      "spacing": 1,
+      "fit": [
+        "v_label",
+        "m_label"
+      ],
+      "align": "center",
+      "z": 4,
       "color": [
-        255,
-        83,
-        76,
+        96,
+        245,
+        216,
         255
       ],
-      "x": 408,
-      "y": 480,
-      "w": 156,
-      "h": 21,
-      "z": 4,
+      "conn": 1,
+      "id": "text1",
+      "class": "content"
+    },
+    {
+      "type": "text",
+      "text": "{{rpmK}}",
+      "x": 1429,
+      "y": 248,
+      "w": 328,
+      "h": 116,
+      "font": "fit_vector_111",
+      "spacing": 0,
+      "fit": [
+        "b_val",
+        "v_artist",
+        "v_label",
+        "m_label"
+      ],
       "align": "center",
+      "z": 4,
+      "color": [
+        244,
+        248,
+        255,
+        255
+      ],
+      "conn": 2,
+      "id": "text2",
+      "class": "content"
+    },
+    {
+      "type": "arc",
+      "signal": "speed",
+      "min": 0,
+      "max": 240,
+      "x": 88,
+      "y": 145,
+      "w": 224,
+      "h": 372,
+      "fitBar": 4,
+      "z": 3,
       "conn": 0,
-      "toggle": "!mapUp"
-    },
-    {
-      "class": "content",
-      "id": "gear",
-      "type": "text",
-      "font": "m_gear",
-      "text": "{{gear}}",
       "color": [
-        255,
-        83,
-        76,
+        96,
+        245,
+        216,
         255
       ],
-      "x": 844,
-      "y": 300,
-      "w": 196,
-      "h": 101,
-      "z": 4,
-      "align": "center",
-      "conn": 1,
-      "toggle": "!mapUp"
+      "id": "arc3",
+      "class": "content"
     },
     {
-      "class": "content",
-      "id": "rpm",
-      "type": "text",
-      "font": "d7_val",
-      "text": "{{rpm}}",
-      "color": [
-        247,
-        249,
-        255,
-        255
-      ],
-      "x": 1250,
-      "y": 305,
-      "w": 360,
-      "h": 64,
-      "z": 4,
-      "align": "center",
-      "conn": 1,
-      "toggle": "!mapUp"
-    },
-    {
-      "class": "content",
-      "id": "tach",
-      "type": "meter",
+      "type": "arc",
       "signal": "rpm",
       "min": 0,
       "max": 8000,
-      "x": 1140,
-      "y": 432,
-      "w": 580,
-      "h": 27,
-      "segments": 36,
-      "gap": 2,
-      "trackColor": [
-        50,
-        65,
-        84,
+      "x": 1608,
+      "y": 145,
+      "w": 224,
+      "h": 372,
+      "fitBar": 5,
+      "z": 3,
+      "conn": 0,
+      "color": [
+        255,
+        121,
+        102,
         255
       ],
-      "colors": [
-        [
-          255,
-          83,
-          76,
-          255
-        ],
-        [
-          255,
-          83,
-          76,
-          255
-        ],
-        [
-          255,
-          83,
-          76,
-          255
-        ]
-      ],
-      "vertical": false,
-      "z": 3,
-      "conn": 1,
-      "toggle": "!mapUp"
+      "id": "arc4",
+      "class": "content"
     },
     {
-      "class": "content",
-      "id": "fuel",
       "type": "text",
-      "font": "r_label",
-      "text": "{{slotHeadS:1}}  {{slot:1}} {{slotUnit:1}}",
+      "text": "{{gear}}",
+      "x": 914,
+      "y": 614,
+      "w": 92,
+      "h": 35,
+      "font": "fit_detail",
+      "spacing": 0,
+      "fit": [
+        "v_artist",
+        "v_label",
+        "m_label"
+      ],
+      "align": "center",
+      "z": 4,
       "color": [
-        86,
-        187,
+        96,
+        245,
+        216,
+        255
+      ],
+      "conn": 1,
+      "id": "text5",
+      "class": "content"
+    },
+    {
+      "id": "turn",
+      "type": "nav",
+      "compact": true,
+      "x": 786,
+      "y": 122,
+      "w": 348,
+      "h": 62,
+      "own": true,
+      "z": 5,
+      "conn": 1,
+      "class": "content"
+    },
+    {
+      "id": "modeCenter",
+      "type": "text",
+      "text": "{{mode}}",
+      "x": 680,
+      "y": 312,
+      "w": 560,
+      "h": 45,
+      "font": "b_val",
+      "align": "center",
+      "color": [
+        96,
+        245,
+        216,
+        255
+      ],
+      "z": 4,
+      "conn": 2,
+      "showWhen": "!mapUp",
+      "class": "content"
+    },
+    {
+      "id": "media",
+      "type": "text",
+      "text": "{{mediaTitle}}",
+      "x": 670,
+      "y": 386,
+      "w": 580,
+      "h": 31,
+      "font": "v_artist",
+      "align": "center",
+      "color": [
+        244,
+        248,
         255,
         255
       ],
-      "x": 231,
-      "y": 591,
-      "w": 318,
-      "h": 30,
       "z": 4,
+      "conn": 2,
+      "ellipsis": true,
+      "showWhen": "!mapUp",
+      "class": "content"
+    },
+    {
+      "id": "custom",
+      "type": "text",
+      "text": "{{slotHeadS:1}}  {{slot:1}}{{slotUnit:1}}",
+      "x": 240,
+      "y": 619,
+      "w": 300,
+      "h": 31,
+      "font": "v_artist",
       "align": "center",
+      "color": [
+        244,
+        248,
+        255,
+        255
+      ],
+      "z": 4,
       "conn": 1,
-      "toggle": "!mapUp",
       "slot": "1",
       "fit": [
+        "head",
         "v_label",
-        "head"
-      ]
-    },
-    {
-      "class": "content",
-      "id": "range",
-      "type": "text",
-      "font": "r_label",
-      "text": "{{slotHeadS:2}}  {{slot:2}} {{slotUnit:2}}",
-      "color": [
-        247,
-        249,
-        255,
-        255
+        "m_label"
       ],
-      "x": 1335,
-      "y": 591,
-      "w": 350,
-      "h": 30,
-      "z": 4,
-      "align": "center",
-      "conn": 1,
-      "toggle": "!mapUp",
-      "slot": "2",
-      "fit": [
-        "v_label",
-        "head"
-      ]
-    },
-    {
-      "class": "content",
-      "id": "fuelBar",
-      "type": "meter",
-      "signal": "fuel",
-      "min": 0,
-      "max": 1,
-      "x": 558,
-      "y": 601,
-      "w": 190,
-      "h": 9,
-      "segments": 16,
-      "gap": 2,
-      "trackColor": [
-        50,
-        65,
-        84,
-        255
-      ],
-      "colors": [
-        [
-          86,
-          187,
-          255,
-          255
-        ],
-        [
-          86,
-          187,
-          255,
-          255
-        ],
-        [
-          86,
-          187,
-          255,
-          255
-        ]
-      ],
-      "vertical": false,
-      "z": 3,
-      "conn": 1,
-      "toggle": "!mapUp",
-      "slot": "1"
-    },
-    {
-      "class": "content",
-      "id": "x5_vector_deck",
-      "type": "icon",
-      "icon": "x5_vector_deck",
-      "x": 80,
-      "y": 126,
-      "w": 1760,
-      "h": 450,
-      "z": 2,
-      "own": true,
-      "conn": 0,
-      "toggle": "!mapUp"
-    },
-    {
-      "id": "drive",
-      "type": "text",
-      "x": 1030,
-      "y": 680,
-      "w": 320,
-      "h": 21,
-      "z": 5,
-      "font": "m_label",
-      "text": "{{mode}}",
-      "align": "right",
-      "color": [
-        183,
-        206,
-        226,
-        255
-      ],
-      "stripRow": "l"
+      "class": "content"
     },
     {
       "id": "strip_cover_l",
@@ -296,8 +293,22 @@
       "y": 660,
       "w": 1380,
       "h": 60,
-      "color": "bg",
-      "stripRow": "l"
+      "color": [
+        3,
+        3,
+        5,
+        255
+      ],
+      "stripRow": "l",
+      "holeWhen": true,
+      "hole": [
+        584,
+        661,
+        46,
+        43
+      ],
+      "holeInset": 0,
+      "holeRadius": 0
     },
     {
       "id": "strip_cover_r",
@@ -308,385 +319,171 @@
       "y": 660,
       "w": 460,
       "h": 60,
-      "color": "bg",
+      "color": [
+        3,
+        3,
+        5,
+        255
+      ],
       "stripRow": "r"
     },
     {
       "id": "strip_time",
       "type": "text",
       "z": 3,
-      "x": 140,
+      "x": 350,
       "y": 676,
       "w": 128,
       "h": 29,
       "text": "{{time}}",
       "font": "m_mid",
-      "color": "fg",
+      "color": [
+        251,
+        246,
+        244,
+        255
+      ],
       "align": "right",
-      "stripRow": "l"
+      "stripRow": "l",
+      "class": "content"
     },
     {
       "id": "strip_ampm",
       "type": "text",
       "z": 3,
-      "x": 274,
+      "x": 484,
       "y": 675,
       "w": 36,
       "h": 32,
       "text": "{{ampmLc}}",
       "font": "m_tiny",
-      "color": "dim",
+      "color": [
+        251,
+        246,
+        244,
+        255
+      ],
       "align": "left",
-      "stripRow": "l"
+      "stripRow": "l",
+      "class": "content"
     },
     {
       "id": "strip_out",
       "type": "text",
       "z": 3,
-      "x": 1678,
+      "x": 1550,
       "y": 676,
       "w": 78,
       "h": 29,
       "text": "{{ambient}}",
       "font": "m_mid",
-      "color": "fg",
+      "color": [
+        251,
+        246,
+        244,
+        255
+      ],
       "align": "right",
-      "stripRow": "r"
+      "stripRow": "r",
+      "class": "content"
     },
     {
       "id": "strip_out_u",
       "type": "text",
       "z": 3,
-      "x": 1762,
+      "x": 1631,
       "y": 675,
       "w": 29,
       "h": 32,
       "text": "{{u:temp}}",
       "font": "m_tiny",
-      "color": "dim",
+      "color": [
+        251,
+        246,
+        244,
+        255
+      ],
       "align": "left",
-      "stripRow": "r"
+      "stripRow": "r",
+      "class": "content"
     },
     {
-      "class": "content",
-      "id": "map_navKph",
+      "id": "drive",
       "type": "text",
-      "font": "d7_val",
-      "text": "{{speed}}",
+      "text": "{{mode}}",
+      "x": 1042,
+      "y": 676,
+      "w": 316,
+      "h": 27,
+      "font": "fit_caption",
+      "align": "center",
       "color": [
-        247,
-        249,
+        244,
+        248,
         255,
         255
       ],
-      "x": 123,
-      "y": 281,
-      "w": 294,
-      "h": 64,
       "z": 4,
-      "align": "center",
-      "conn": 0,
-      "toggle": "mapUp"
-    },
-    {
-      "class": "content",
-      "id": "map_navUnit",
-      "type": "text",
-      "font": "m_label",
-      "text": "{{u:speed}}",
-      "color": [
-        255,
-        83,
-        76,
-        255
-      ],
-      "x": 199,
-      "y": 384,
-      "w": 142,
-      "h": 21,
-      "z": 4,
-      "align": "center",
-      "conn": 0,
-      "toggle": "mapUp"
-    },
-    {
-      "class": "content",
-      "id": "map_navGear",
-      "type": "text",
-      "font": "s_label",
-      "text": "{{gear}}",
-      "color": [
-        255,
-        83,
-        76,
-        255
-      ],
-      "x": 181,
-      "y": 102,
-      "w": 178,
-      "h": 29,
-      "z": 4,
-      "align": "center",
-      "conn": 0,
-      "toggle": "mapUp"
-    },
-    {
-      "class": "content",
-      "id": "map_navFuel",
-      "type": "text",
-      "font": "r_label",
-      "text": "{{slotHeadS:1}}  {{slot:1}} {{slotUnit:1}}",
-      "color": [
-        247,
-        249,
-        255,
-        255
-      ],
-      "x": 78,
-      "y": 574,
-      "w": 256,
-      "h": 30,
-      "z": 4,
-      "align": "center",
-      "conn": 0,
-      "toggle": "mapUp",
-      "slot": "1",
+      "conn": 2,
       "fit": [
-        "v_label",
-        "head"
-      ]
-    },
-    {
-      "class": "content",
-      "id": "map_velocity",
-      "type": "meter",
-      "signal": "speed",
-      "min": 0,
-      "max": 330,
-      "x": 142,
-      "y": 500,
-      "w": 256,
-      "h": 8,
-      "segments": 32,
-      "gap": 2,
-      "trackColor": [
-        50,
-        65,
-        84,
-        255
+        "m_label"
       ],
-      "colors": [
-        [
-          255,
-          83,
-          76,
-          255
-        ],
-        [
-          255,
-          83,
-          76,
-          255
-        ],
-        [
-          255,
-          83,
-          76,
-          255
-        ]
-      ],
-      "vertical": false,
-      "z": 3,
-      "conn": 1,
-      "toggle": "mapUp"
+      "stripRow": "l",
+      "class": "content"
     },
     {
-      "class": "content",
-      "id": "map_x5_vector_navleft",
-      "type": "icon",
-      "icon": "x5_vector_navleft",
-      "x": 45,
-      "y": 108,
-      "w": 450,
-      "h": 456,
-      "z": 2,
-      "own": true,
-      "conn": 0,
-      "toggle": "mapUp"
-    },
-    {
-      "class": "content",
-      "id": "map_navRpm",
+      "id": "distance",
       "type": "text",
-      "font": "d7_val",
-      "text": "{{rpm}}",
-      "color": [
-        247,
-        249,
-        255,
-        255
-      ],
-      "x": 1508,
-      "y": 286,
-      "w": 284,
-      "h": 64,
-      "z": 4,
-      "align": "center",
-      "conn": 1,
-      "toggle": "mapUp"
-    },
-    {
-      "class": "content",
-      "id": "map_navRange",
-      "type": "text",
-      "font": "r_label",
       "text": "{{slotHeadS:2}}  {{slot:2}} {{slotUnit:2}}",
+      "x": 37,
+      "y": 674,
+      "w": 310,
+      "h": 31,
+      "font": "v_artist",
+      "align": "center",
       "color": [
-        247,
-        249,
+        244,
+        248,
         255,
         255
       ],
-      "x": 1586,
-      "y": 574,
-      "w": 256,
-      "h": 30,
       "z": 4,
-      "align": "center",
       "conn": 1,
-      "toggle": "mapUp",
       "slot": "2",
       "fit": [
+        "head",
         "v_label",
-        "head"
-      ]
+        "m_label"
+      ],
+      "stripRow": "l",
+      "class": "content"
     },
     {
-      "class": "content",
-      "id": "map_tach",
-      "type": "meter",
-      "signal": "rpm",
-      "min": 0,
-      "max": 8000,
-      "x": 1522,
-      "y": 500,
-      "w": 256,
-      "h": 8,
-      "segments": 32,
-      "gap": 2,
-      "trackColor": [
-        50,
-        65,
-        84,
+      "id": "distanceAlt",
+      "type": "text",
+      "text": "{{slotHeadS:2}}  {{slot:2}} {{slotUnit:2}}",
+      "x": 1373,
+      "y": 619,
+      "w": 334,
+      "h": 31,
+      "font": "v_artist",
+      "align": "center",
+      "color": [
+        244,
+        248,
+        255,
         255
       ],
-      "colors": [
-        [
-          255,
-          83,
-          76,
-          255
-        ],
-        [
-          255,
-          83,
-          76,
-          255
-        ],
-        [
-          255,
-          83,
-          76,
-          255
-        ]
+      "z": 4,
+      "conn": 2,
+      "slot": "2",
+      "fit": [
+        "head",
+        "v_label",
+        "m_label"
       ],
-      "vertical": false,
-      "z": 3,
-      "conn": 1,
-      "toggle": "mapUp"
-    },
-    {
-      "class": "content",
-      "id": "map_x5_vector_navright",
-      "type": "icon",
-      "icon": "x5_vector_navright",
-      "x": 1425,
-      "y": 108,
-      "w": 450,
-      "h": 456,
-      "z": 2,
-      "own": true,
-      "conn": 1,
-      "toggle": "mapUp"
-    },
-    {
-      "id": "map_trim_top",
-      "type": "icon",
-      "icon": "x5_vector_trim_top",
-      "x": 0,
-      "y": 0,
-      "w": 1920,
-      "h": 72,
-      "z": 1,
-      "class": "content",
-      "own": true,
-      "conn": 2,
-      "toggle": "mapUp"
-    },
-    {
-      "id": "map_trim_bottom",
-      "type": "icon",
-      "icon": "x5_vector_trim_bottom",
-      "x": 0,
-      "y": 612,
-      "w": 1920,
-      "h": 48,
-      "z": 1,
-      "class": "content",
-      "own": true,
-      "conn": 2,
-      "toggle": "mapUp"
-    },
-    {
-      "id": "map_trim_left",
-      "type": "icon",
-      "icon": "x5_vector_trim_left",
-      "x": 0,
-      "y": 72,
-      "w": 348,
-      "h": 540,
-      "z": 1,
-      "class": "content",
-      "own": true,
-      "conn": 2,
-      "toggle": "mapUp"
-    },
-    {
-      "id": "map_trim_right",
-      "type": "icon",
-      "icon": "x5_vector_trim_right",
-      "x": 1572,
-      "y": 72,
-      "w": 348,
-      "h": 540,
-      "z": 1,
-      "class": "content",
-      "own": true,
-      "conn": 2,
-      "toggle": "mapUp"
-    }
-  ],
-  "packWaste": 2.1,
-  "slots": [
-    {
-      "id": "1",
-      "where": "Lower left",
-      "default": "fuel"
-    },
-    {
-      "id": "2",
-      "where": "Lower right",
-      "default": "range"
+      "toggle": "keepStrip",
+      "class": "content"
     }
   ]
 }

@@ -8,6 +8,26 @@
 
 首次启动默认 Off，关闭自动启动、模式联动和节日装饰。保留原版手动选择、驾驶模式分配、渲染和信号处理。开启模式联动后 Off 可能仅针对当前模式。不要同时运行其他全屏仪表应用。
 
+## 0.1.7 仪表可视范围版
+
+更新了前十套仪表及其选单缩略图。Virtual 保留原布局。请在 MGU Store 已添加的 `Lukeca12/x5-40i-contour` 仓库中刷新 `mgu-bench` 分支，确认 X5 Contour Bench 的版本为 0.1.7。
+
+- 按仪表罩和顶部相机的估计范围布置主读数。车速、转速、挡位及可选读数沿用上游数据源，模拟模式下仍为示例数据。Vector 挡位移到地图下沿，Summit 没有固定的模拟指南针。
+- 保留 BMW map、CarPlay map、Off。手机地图使用 1224 × 540 的托管区域，主题边缘会做渐隐，车标区域保持透明。BMW 地图使用原厂 1088 × 480 窗口。地图的颜色和路线取决于实际来源。关闭地图后中央显示驾驶模式和可用的媒体标题。
+- 有地图和可用导航指令时，顶部显示转向卡。手机或车机未提供指令时不显示。卡片中的路名仅支持上游字库可显示的文字，中文路名会省略，地图本身不受影响。
+- 保留每套主题的两个自定义读数。打开原厂底栏时，第二个读数改放在底栏上方靠右。
+- 未接入报警灯。软件台架仅模拟信号、地图服务和渲染器。仪表罩遮挡、原厂警告可见性和实体硬件兼容性仍需在独立台架确认。
+
+### 开发
+
+渲染资源已经内置。桌面再生成使用 Python、Pillow、Playwright 和 /usr/bin/chromium。将 Google Fonts 的 Manrope、Exo 2、Barlow Condensed、Cormorant Garamond、Orbitron 正体可变字体分别放在同一目录，文件名为 manrope.ttf、exo2.ttf、barlowcondensed.ttf、cormorantgaramond.ttf、orbitron.ttf。
+
+```sh
+python3 tools/fit/build.py /path/to/fonts
+```
+
+可选的第二个参数为 1920 × 720 预览 PNG 的目录，文件名与主题名一致。省略此参数时保留已提交的选单缩略图。预览画面仅用于选单。仪表通过独立的纹理、动态字形、指针、灯带和导航卡渲染。
+
 ## 0.1.6 地图来源
 
 中控进入 **Map → Map source**。十一套主题共用选择，重启后保留。旧版打开手机地图的设置会迁移到 CarPlay map，旧版关闭和新安装均为 Off。
@@ -30,7 +50,7 @@ BMW map 通过 [cluster-render 的隐藏托管协议](https://github.com/robertn
 
 十套主题在收到地图时显示各自的边框、上沿和下沿。Atlas 沿用原来的两侧信息面板。所有新增装饰均在 1224 × 540 的地图窗口外，地图关闭时隐藏。Apex、Vector、Quartz、Meridian 的导航读数移至深色侧栏，两个自定义位置沿用已保存的选择。
 
-装饰素材已内置。开发时可在桌面使用 Node 和 `@resvg/resvg-js@2.6.2` 运行 `node tools/map-trim.js` 重新生成。模拟器的 `TEST_MAP=1` 检查同时覆盖边框位置和图层开关。
+旧版装饰使用 Node 和 `@resvg/resvg-js@2.6.2` 生成。`tools/map-trim.js` 会跳过 0.1.7 的新布局。
 
 ## 0.1.3 自定义读数
 

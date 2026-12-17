@@ -100,6 +100,7 @@ function render(key,a,b) {
 for (const [key,colors] of Object.entries(palette)) {
   const file=path.join(root,'layouts',key+'.json');
   const layout=JSON.parse(fs.readFileSync(file));
+  if (layout.widgets.some(w=>w.icon==='x5_'+key+'_fit')) continue;
   const pixels=render(key,...colors);
   // Keep the full text boxes on the dark side insets, never on the moving map.
   for (const w of layout.widgets) {

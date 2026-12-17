@@ -1778,4 +1778,46 @@ void main() {
     gl_FragColor = vec4(u_color+vec3(0.0,0.18,0.12)*(1.0-smoothstep(0.0,1.8,edge)),mask*max(core,glow));
 }
 `;
-module.exports = { needle: NEEDLE, shiftbar: SHIFTBAR, arc: ARC, revbar: REVBAR, lights: LIGHTS, fill: FILL, box: BOX, grid: GRID, segbar: SEGBAR, mdash: MDASH, mtach: MTACH, sdash: SDASH, boxes: BOXES, atext: ATEXT, meter: METER, gmeter: GMETER, revarc: REVARC, tiles: TILES, ribbon: RIBBON, deco: DECO, mview: MVIEW, vdash: VDASH };
+// Geometry matches the neutral tracks in tools/fit/art.js. Only the active segments are composited here.
+const FIT_BARS = `
+precision mediump float;
+varying vec2 v_uv;
+uniform vec2 u_size;
+uniform float u_value, u_style;
+uniform vec3 u_color;
+void main(){
+    vec2 p = v_uv * u_size;
+    vec3 ink = u_color;
+    float lit = 0.0;
+    if (u_style < 2.5) {
+        vec2 d = p - vec2(271.0);
+        if (u_style > 1.5) d.x = -d.x;
+        float a = atan(d.x, -d.y) + 2.25147;
+        lit = step(0.0,a) * (1.0-step(3.0683*u_value,a)) *
+              (1.0-smoothstep(1.8,3.0,abs(length(d)-257.0)));
+    } else if (u_style < 3.5) {
+        float row = 67.0-27.0*sin(p.x*0.00227);
+        float i = floor((p.x-(row-p.y)*0.41935)/17.3);
+        float y = 67.0-27.0*sin(i*0.0392699)-p.y;
+        float x = p.x-17.3*i-y*0.41935;
+        if (i>=0.0 && i<80.0*u_value && i<80.0 && x>=0.0 && x<14.0 && y>=0.0 && y<=31.0) lit=1.0;
+        if (i<20.0) ink=vec3(1.0,0.955,0.91);
+    } else if (u_style < 5.5) {
+        if (u_style>4.5) p.x=u_size.x-p.x;
+        float i=floor((368.0-p.y)/8.1);
+        float y=368.0-p.y-8.1*i;
+        float x=p.x-1.0-151.0*(i/45.0)*(i/45.0)-0.6*y;
+        if(i>=0.0 && i<45.0*u_value && y<5.0 && x>=0.0 && x<(mod(i,5.0)<0.5?62.0:44.0)) lit=1.0;
+    } else if (u_style<6.5) {
+        float x=p.x-0.45*(20.0-p.y);
+        if(x>=0.0 && floor(x/26.0)<7.0*u_value && mod(x,26.0)<17.0) lit=1.0;
+    } else {
+        if(u_style>7.5) p.x=u_size.x-p.x;
+        float x=p.x-0.5-(17.0-p.y)*0.4375;
+        if(x>=0.0 && floor(x/8.7)<36.0*u_value && mod(x,8.7)<5.0 && p.y>=1.0 && p.y<=17.0) lit=1.0;
+    }
+    gl_FragColor=vec4(ink,lit);
+}
+`;
+
+module.exports = { fitBars: FIT_BARS, needle: NEEDLE, shiftbar: SHIFTBAR, arc: ARC, revbar: REVBAR, lights: LIGHTS, fill: FILL, box: BOX, grid: GRID, segbar: SEGBAR, mdash: MDASH, mtach: MTACH, sdash: SDASH, boxes: BOXES, atext: ATEXT, meter: METER, gmeter: GMETER, revarc: REVARC, tiles: TILES, ribbon: RIBBON, deco: DECO, mview: MVIEW, vdash: VDASH };
